@@ -1,4 +1,4 @@
-const V='amh-a1e2e701a2';const URLS=["./","./assets/source-serif-4-latin-opsz-normal-BpEBLj1O.woff2","./assets/index-BXENSIoJ.css","./assets/index-Dfp6NQoa.js","./icon.svg","./manifest.webmanifest"];
+const V='amh-ef10655971';const URLS=["./","./assets/source-serif-4-latin-opsz-normal-BpEBLj1O.woff2","./assets/index-BXENSIoJ.css","./assets/index-DgZFVWjs.js","./icon.svg","./manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(URLS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('amh-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;const u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||/\.(mp4|webm|mov)$/i.test(u.pathname))return;
