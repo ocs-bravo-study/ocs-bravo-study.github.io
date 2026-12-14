@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Learn the Ranger School basics a few pieces at a time: creeds, orders, TLP, OPORD, ranks, phonetic alphabet, Ranger history.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ranger Recall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a learning path through Ranger School knowledge. Each skill is a node on a vertical rail,
+   grouped by topic; a lesson is a short run of exercises (learn a few, build them, recall with fading
+   hints) with a GO / NO-GO bar at the bottom, the way a lane grader calls it. */
+:root {
+  --bg: #ECEEE8; --surface: #FAFBF7; --ink: #161A15; --muted: #586053; --line: #CDD2C5; --rule: #1E231C;
+  --band: #1E231C; --band-ink: #F4F5EF; --gold: #F2C200; --gold-ink: #6F5300; --gold-soft: #FAF0C2; --on-gold: #161A15;
+  --ok: #1C6B34; --ok-bg: #E0EEE2; --warn: #855600; --warn-bg: #F7ECCB; --bad: #AD2A20; --bad-bg: #F5DFDB;
+  --f-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --f-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F110E; --surface: #181B16; --ink: #E4E7DE; --muted: #9AA293; --line: #30352D; --rule: #5F6659;
+    --band: #2A2F26; --band-ink: #EDEFE8; --gold: #F2C230; --gold-ink: #F2C230; --gold-soft: #332B10; --on-gold: #161A15;
+    --ok: #74C98C; --ok-bg: #15301D; --warn: #E8BC5E; --warn-bg: #342910; --bad: #FF8F84; --bad-bg: #3A1815;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F110E; --surface: #181B16; --ink: #E4E7DE; --muted: #9AA293; --line: #30352D; --rule: #5F6659;
+  --band: #2A2F26; --band-ink: #EDEFE8; --gold: #F2C230; --gold-ink: #F2C230; --gold-soft: #332B10; --on-gold: #161A15;
+  --ok: #74C98C; --ok-bg: #15301D; --warn: #E8BC5E; --warn-bg: #342910; --bad: #FF8F84; --bad-bg: #3A1815;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body); -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+button { font: inherit; color: inherit; touch-action: manipulation; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--band); color: var(--band-ink); }
+.topin { display: flex; align-items: center; gap: 8px 16px; min-height: 52px; flex-wrap: wrap; }
+.brand { font: 700 21px/1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; background: none; border: 0; padding: 0; cursor: pointer; color: var(--band-ink); }
+.brand b { color: var(--gold); font-weight: 700; }
+.tabs { display: flex; gap: 2px; margin-left: auto; }
+.tabs button { font: 600 15px/1 var(--f-display); letter-spacing: .07em; text-transform: uppercase; color: var(--band-ink); background: none; border: 0; border-bottom: 3px solid transparent; padding: 17px 10px 14px; cursor: pointer; opacity: .78; }
+.tabs button[aria-current="page"] { border-bottom-color: var(--gold); opacity: 1; }
+.tabs .badge { display: inline-block; min-width: 1.5em; margin-left: 4px; padding: 2px 5px; background: var(--gold); color: var(--on-gold); font: 600 11px/1 var(--f-mono); border-radius: 9px; text-align: center; }
+.tabs .badge:empty { display: none; }
+body.lesson-on .top { display: none; }
+@media (max-width: 420px) { .brand { font-size: 18px; } .tabs button { padding-inline: 8px; } }
+
+main { padding-block: 20px 80px; }
+h1 { font: 700 clamp(30px, 5.4vw, 44px)/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 4px 0 10px; text-wrap: balance; }
+.eyebrow { font: 600 12px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); margin: 0; }
+.sub { color: var(--muted); max-width: 62ch; margin: 0; }
+
+/* buttons */
+.btn { font: 600 15px/1 var(--f-display); letter-spacing: .07em; text-transform: uppercase; min-height: 46px; padding: 13px 18px; border: 1.5px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--gold-soft); }
+.btn.pri { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.btn.pri:hover { box-shadow: inset 0 -3px 0 var(--gold); background: var(--ink); }
+.btn.gold { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.btn.ghost { border-color: transparent; background: transparent; padding-inline: 10px; }
+.btn.ghost:hover { background: var(--gold-soft); }
+.btn.sm { min-height: 38px; padding: 9px 12px; font-size: 14px; }
+.btn:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.link { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; }
+
+/* path */
+.phead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; padding-bottom: 18px; border-bottom: 1.5px solid var(--rule); }
+.stats { display: flex; gap: 22px; }
+.stats div { display: grid; gap: 2px; }
+.stats b { font: 700 34px/.95 var(--f-display); }
+.stats span { font: 500 12px/1.2 var(--f-mono); color: var(--muted); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; padding-block: 18px 4px; }
+.weeks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 8px 40px; align-items: start; }
+.week { margin-top: 22px; min-width: 0; }
+.week h3 { display: flex; align-items: center; gap: 10px; font: 700 15px/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 12px; color: var(--muted); }
+.week h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.path { position: relative; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.path::before { content: ""; position: absolute; left: 26px; top: 14px; bottom: 14px; width: 3px; background: var(--line); }
+.node { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 4px 8px 4px 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.ring { flex: none; width: 55px; height: 55px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p, 0) * 1turn), var(--line) 0); }
+.ring.full { background: var(--ok); }
+.core { width: 43px; height: 43px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1.5px solid var(--rule); font: 700 18px/1 var(--f-display); }
+.ring.full .core { background: var(--ok); color: var(--surface); border-color: var(--ok); }
+.node:hover .core { background: var(--gold-soft); }
+.node.next .core { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
+.nt { display: grid; gap: 3px; min-width: 0; }
+.nt b { font: 700 17px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+.nt small { font: 500 12px/1.3 var(--f-mono); color: var(--muted); }
+.nt small .due { color: var(--gold-ink); }
+.foot { margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) { .phead { grid-template-columns: 1fr; } .cta .btn { flex: 1 1 100%; } }
+
+/* skill page */
+.skill { max-width: 720px; margin: 0 auto; display: grid; gap: 18px; }
+.memo { margin: 0; font: 600 21px/1.4 var(--f-body); text-wrap: balance; }
+.memo .mw b { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.memo .mw.on { background: var(--gold-soft); box-shadow: 0 0 0 3px var(--gold-soft); }
+.memo-l { font: 600 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; }
+.lvl { display: grid; gap: 4px; align-content: start; text-align: left; padding: 12px; border: 1.5px solid var(--rule); background: var(--surface); cursor: pointer; min-width: 0; }
+.lvl b { font: 700 18px/1 var(--f-display); text-transform: uppercase; letter-spacing: .04em; }
+.lvl small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.lvl .ln { font: 600 11px/1 var(--f-mono); color: var(--muted); letter-spacing: .1em; }
+.lvl.done { background: var(--ok-bg); border-color: var(--ok); }
+.lvl.done .ln { color: var(--ok); }
+.lvl.next { background: var(--gold-soft); border-color: var(--gold-ink); }
+.levels.parts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+.levels.parts .lvl { grid-template-columns: 1.3rem minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.levels.parts .lvl .ln { grid-row: span 2; font-size: 13px; }
+.levels.parts .lvl b { line-height: 1.15; }
+@media (max-width: 520px) { .lvl { padding: 10px; } .lvl small { display: none; } .lvl b { font-size: 16px; } .levels.parts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); } .levels.parts .lvl { grid-template-columns: 1rem minmax(0, 1fr); column-gap: 6px; } .levels.parts .lvl b { letter-spacing: .01em; } }
+.card { background: var(--surface); border: 1.5px solid var(--rule); }
+.chead { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; background: var(--band); color: var(--band-ink); padding: 9px 12px; }
+.chead h2 { margin: 0; font: 700 18px/1.1 var(--f-display); letter-spacing: .05em; text-transform: uppercase; }
+.chead .cnt { margin-left: auto; font: 500 12px/1 var(--f-mono); opacity: .75; }
+.tag { font: 600 12px/1 var(--f-mono); letter-spacing: .1em; color: var(--gold); }
+.note { margin: 0; padding: 9px 12px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
+.tips { padding: 12px 14px; border-left: 4px solid var(--gold); background: var(--surface); }
+.tips ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 15px; line-height: 1.5; }
+.custom { display: grid; gap: 6px; }
+.custom label { font: 700 13px/1 var(--f-display); text-transform: uppercase; letter-spacing: .1em; }
+.custom textarea { width: 100%; font: 400 16px/1.5 var(--f-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--rule); border-radius: 0; padding: 10px 12px; resize: vertical; outline: none; }
+.custom small { color: var(--muted); font-size: 13px; }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* content rows (study + intro) */
+.irows { display: grid; }
+.irow { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); border-top: 1px solid var(--line); }
+.irows > .irow:first-child, .irows > .grp:first-child { border-top: 0; }
+.num { display: flex; align-items: center; justify-content: center; font: 600 13px/1 var(--f-mono); color: var(--muted); border-right: 1px solid var(--line); padding: 4px 2px; text-align: center; }
+.itx { padding: 10px 12px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.itx.fact small { flex-basis: 100%; color: var(--muted); font-weight: 500; font-size: 14px; line-height: 1.35; }
+.itx .fl { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.mchip { font: 600 12px/1 var(--f-mono); padding: 4px 7px; background: var(--gold-soft); color: var(--gold-ink); }
+.subl { flex-basis: 100%; margin: 0; padding: 0 0 0 16px; font-weight: 400; color: var(--muted); font-size: 14px; }
+.grp { font: 700 12px/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); background: var(--bg); padding: 7px 12px; border-top: 1px solid var(--line); }
+.trow3 { display: grid; grid-template-columns: minmax(7rem, .8fr) 1fr 1fr; border-top: 1px solid var(--line); }
+.trow3 > * { padding: 9px 12px; min-width: 0; }
+.trow3 > * + * { border-left: 1px solid var(--line); }
+.trow3 .cue { font: 700 14px/1.2 var(--f-display); text-transform: uppercase; letter-spacing: .04em; }
+.trow3 .nm { font-weight: 600; }
+.trow3 .nm small { display: none; }
+.irows > .trow3:first-child { border-top: 0; }
+@media (max-width: 560px) {
+  .trow3 { grid-template-columns: 1fr; }
+  .trow3 > * + * { border-left: 0; padding-top: 0; }
+  .trow3 .cue { padding-bottom: 4px; color: var(--muted); }
+  .trow3 .nm small { display: inline; font: 600 11px/1 var(--f-mono); color: var(--muted); margin-right: 6px; }
+  .trow3 .dash { display: none; }
+}
+.ptext { margin: 0; padding: 12px; font-size: 17px; line-height: 1.75; }
+.ptext span { display: block; padding-left: 1.1em; text-indent: -1.1em; }
+.ptext span.nb { margin-top: .45em; }
+.ptext + .ptext { border-top: 1px solid var(--line); }
+.ptext .pn { display: block; margin-bottom: 4px; font: 600 11px/1.6 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-ink); }
+
+/* lesson */
+.lesson { max-width: 660px; margin: 0 auto; padding-bottom: 260px; }
+.fcue { display: grid; gap: 3px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13.5px; line-height: 1.4; }
+.fcue .memo-l { margin: 0; }
+.ltop { display: flex; align-items: center; gap: 12px; padding-block: 4px 18px; }
+.lx { width: 44px; height: 44px; border: 0; background: none; font: 400 30px/1 var(--f-body); color: var(--muted); cursor: pointer; }
+.lx.arm { width: auto; padding: 0 10px; font: 700 16px/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--bad); border: 1.5px solid var(--bad); }
+.lbar { flex: 1; height: 12px; background: var(--line); overflow: hidden; border-radius: 6px; }
+.lbar i { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 6px; }
+.lcount { font-size: 13px; color: var(--muted); }
+.lbody { display: grid; gap: 16px; }
+.lq { margin: 0; font: 700 clamp(24px, 4.6vw, 32px)/1.12 var(--f-display); text-transform: uppercase; letter-spacing: .02em; text-wrap: balance; }
+.lq.plain { text-transform: none; font: 600 22px/1.3 var(--f-body); letter-spacing: 0; }
+.ctx { margin: 0; padding: 10px 12px; border-left: 3px solid var(--line); color: var(--muted); font-size: 15px; }
+.ctx b { color: var(--ink); }
+.lact { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.hint { margin: 0; font: 500 15px/1.4 var(--f-mono); letter-spacing: .06em; color: var(--gold-ink); }
+.ain { width: 100%; font: 500 18px/1.3 var(--f-body); color: var(--ink); background: var(--surface); border: 1.5px solid var(--rule); border-radius: 0; padding: 13px 14px; outline: none; }
+.ain:focus { border-color: var(--gold-ink); box-shadow: inset 0 -3px 0 var(--gold); }
+.ain::placeholder { color: var(--muted); letter-spacing: .06em; }
+.ain.shake, .chip.shake { animation: shake .32s; border-color: var(--bad); }
+.say { margin: 0; font-size: 14px; color: var(--muted); }
+.say:empty { display: none; }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+
+/* chips */
+.pool { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip { font: 500 16px/1.25 var(--f-body); padding: 10px 14px; min-height: 46px; border: 1.5px solid var(--rule); background: var(--surface); box-shadow: 0 3px 0 var(--rule); cursor: pointer; text-align: left; }
+.chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--rule); }
+.chip.used { visibility: hidden; }
+.slots { list-style: none; margin: 0; padding: 0; display: grid; border: 1.5px solid var(--rule); background: var(--surface); }
+.slots li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); border-top: 1px solid var(--line); min-height: 44px; }
+.slots li:first-child { border-top: 0; }
+.slots .sv { padding: 10px 12px; font-weight: 600; }
+.slots li.on .sv { box-shadow: inset 3px 0 0 var(--gold); }
+.slots li.ok { background: var(--ok-bg); }
+.built { margin: 0; min-height: 3.4em; padding: 12px; border: 1.5px solid var(--rule); background: var(--surface); font-size: 18px; line-height: 1.6; }
+.built .gap { display: inline-block; width: 2.2em; border-bottom: 2px solid var(--line); margin: 0 .15em; }
+.sortcard { padding: 26px 16px; border: 1.5px solid var(--rule); background: var(--surface); text-align: center; font: 700 30px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+.sortcard small { display: block; font: 500 12px/1 var(--f-mono); color: var(--muted); letter-spacing: .08em; margin-bottom: 10px; }
+.buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.buckets .btn.right { background: var(--ok-bg); border-color: var(--ok); }
+.buckets .btn.wrong { background: var(--bad-bg); border-color: var(--bad); }
+
+/* recite list */
+.rlist { list-style: none; margin: 0; padding: 0; display: grid; border: 1.5px solid var(--rule); background: var(--surface); }
+.rlist li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); border-top: 1px solid var(--line); min-height: 42px; }
+.rlist li:first-child { border-top: 0; }
+.rlist .sv { padding: 9px 12px; font-weight: 600; }
+.rlist li.ok { background: var(--ok-bg); } .rlist li.ok .sv { color: var(--ok); }
+.rlist li.close { background: var(--warn-bg); }
+.rlist li.bad { background: var(--bad-bg); } .rlist li.bad .sv { color: var(--bad); }
+.rlist li.cur { box-shadow: inset 3px 0 0 var(--gold); background: var(--gold-soft); }
+.acro { margin: 0; font: 700 36px/1 var(--f-display); letter-spacing: .16em; color: var(--muted); }
+.acro .on { color: var(--on-gold); background: var(--gold); padding: 0 .1em; }
+.rin { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.rin .num { border: 0; font-size: 16px; color: var(--ink); min-width: 2.5rem; }
+
+/* first-letter typing */
+.ltext { padding: 14px; border: 1.5px solid var(--rule); background: var(--surface); font-size: 18px; line-height: 2.05; }
+.ltext p { margin: 0; }
+.ltext p + p { margin-top: 4px; }
+.ltext .lab { font: 600 12px/1 var(--f-mono); color: var(--muted); margin-right: 8px; }
+.wd { display: inline-block; color: transparent; border-bottom: 2px solid var(--line); margin: 0 .1em; line-height: 1.5; }
+.wd.ghost { color: var(--muted); opacity: .5; }
+.wd.cur { border-bottom-color: var(--gold); background: var(--gold-soft); }
+.wd.ok, .wd.free { color: var(--ink); border-bottom-color: transparent; opacity: 1; }
+.wd.slip { color: var(--warn); border-bottom-color: transparent; opacity: 1; }
+.wd.bad { color: var(--bad); border-bottom-color: transparent; font-weight: 700; opacity: 1; }
+.wd.flash { background: var(--bad-bg); border-bottom-color: var(--bad); }
+.kbd { display: none; gap: 6px; user-select: none; -webkit-user-select: none; }
+.kbd div { display: flex; gap: 5px; justify-content: center; }
+.kbd button { flex: 1; max-width: 44px; min-height: 48px; border: 1.5px solid var(--rule); background: var(--surface); box-shadow: 0 2px 0 var(--rule); font: 600 18px/1 var(--f-body); text-transform: uppercase; cursor: pointer; padding: 0; }
+.kbd button:active { background: var(--gold-soft); transform: translateY(1px); }
+@media (pointer: coarse) { .kbd { display: grid; } .lesson.typing { padding-bottom: 60px; } }
+
+/* feedback bar */
+.fbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; border-top: 2px solid var(--ok); background: var(--ok-bg); padding-block: 14px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.fbar.no { border-top-color: var(--bad); background: var(--bad-bg); }
+.fin { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; max-width: 660px; }
+.fmsg { flex: 1 1 260px; display: grid; gap: 4px; min-width: 0; }
+.fgo { font: 700 26px/1 var(--f-display); letter-spacing: .08em; color: var(--ok); }
+.fbar.no .fgo { color: var(--bad); }
+.ftext { font-size: 15px; line-height: 1.4; }
+.ftext b { font-weight: 700; }
+.fin .btn { flex: 0 0 auto; min-width: 160px; }
+@media (max-width: 520px) { .fin .btn { flex: 1 1 100%; } }
+
+/* lesson done */
+.done { text-align: center; display: grid; gap: 14px; justify-items: center; padding-top: 30px; }
+.stamp { display: inline-block; font: 700 72px/1 var(--f-display); letter-spacing: .1em; color: var(--ok); border: 6px solid currentColor; padding: 4px 22px 2px; margin-bottom: 18px; transform: rotate(-7deg); }
+.stamp.retrain { color: var(--warn); font-size: 52px; }
+.dstats { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; }
+.dstats div { display: grid; gap: 2px; }
+.dstats b { font: 700 32px/1 var(--f-display); }
+.dstats span { font: 500 12px/1 var(--f-mono); color: var(--muted); }
+.done .dact { flex-direction: column; width: 100%; max-width: 380px; }
+.done .dact .btn { width: 100%; }
+.weak { list-style: none; margin: 0; padding: 0; text-align: left; width: 100%; max-width: 520px; border: 1.5px solid var(--rule); background: var(--surface); }
+.weak li { padding: 8px 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.weak li:first-child { border-top: 0; }
+.weak small { color: var(--muted); display: block; font-size: 12px; }
+
+
+/* sheet */
+.sheetgrid { columns: 2 380px; column-gap: 16px; }
+.sheetgrid .card { break-inside: avoid; margin-bottom: 16px; }
+.wk { column-span: all; font: 700 15px/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 18px 0 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .chip, .node .core, .lvl { transition: background-color .15s ease, box-shadow .15s ease, transform .1s ease; }
+  .lbar i { transition: width .35s ease; }
+  .stamp { animation: stamp .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .fbar { animation: rise .18s ease-out both; }
+}
+@keyframes stamp { from { transform: rotate(-7deg) scale(1.8); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: 1; } }
+@keyframes rise { from { transform: translateY(100%); } to { transform: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap topin">
+    <button class="brand" data-go="path">Ranger <b>Recall</b></button>
+    <nav class="tabs" aria-label="Views">
+      <button data-go="path" aria-current="page">Learn</button>
+      <button data-go="review">Review<span class="badge" id="due-badge"></span></button>
+      <button data-go="sheet">Read</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Ranger School knowledge, grouped on the path ----------
+     Sources: Ranger Handbook TC 3-21.76 (Apr 2017): Ranger History pp. xvi–xix, Ranger Creed p. xix, Rogers' Standing Orders p. xx,
+     TLP Table 2-1, OPORD ch. 2; army.mil/values (Soldier's Creed, Warrior Ethos, Ranger Creed, Army Values);
+     3ID Blue Book 2026 (General Orders); war.gov/Resources/Insignia (ranks and abbreviations).
+     "|" after an answer = other accepted wording. Passages: "|" splits lines, "||" splits parts, {a/b} = either word,
+     a leading "12." is the order's number and places itself. */
+  const SECTIONS = [
+    { id: 'rcreed', week: 1, title: 'Ranger Creed', type: 'text', tag: 'R-A-N-G-E-R',
+      partNames: ['R · Recognizing', 'A · Acknowledging', 'N · Never', 'G · Gallantly', 'E · Energetically', 'R · Readily'],
+      note: 'Wording from the Ranger Handbook (TC 3-21.76, p. xix). The army.mil version ends with “Rangers lead the way!”',
+      tips: ['The six paragraphs spell RANGER: Recognizing, Acknowledging, Never, Gallantly, Energetically, Readily.',
+        'R: you volunteered. A: what a Ranger is and what the country expects. N: your comrades and your share. G: how you look and act. E: the enemy. R: you finish, even alone.',
+        'Threes: further, faster, and fight harder (A); mentally alert, physically strong, and morally straight (N); courtesy, neatness of dress, care of equipment (G).',
+        'E has the two lines everyone knows: “Surrender is not a Ranger word.” and “I will never leave a fallen comrade …”'],
+      text: 'Recognizing that I volunteered as a Ranger, | fully knowing the hazards of my chosen profession, | I will always endeavor to uphold the prestige, honor, | and high esprit de corps of the Rangers. || ' +
+        'Acknowledging the fact that a Ranger is a more elite Soldier | who arrives at the cutting edge of battle by land, sea, or air, | I accept the fact that as a Ranger my country expects me | to move further, faster, and fight harder than any other Soldier. || ' +
+        'Never shall I fail my comrades. | I will always keep myself mentally alert, physically strong, and morally straight | and I will shoulder more than my share of the task | whatever it may be, one hundred percent and then some. || ' +
+        'Gallantly will I show the world | that I am a specially selected and well trained Soldier. | My courtesy to superior officers, neatness of dress, and care of equipment | shall set the example for others to follow. || ' +
+        'Energetically will I meet the enemies of my country. | I shall defeat them on the field of battle | for I am better trained and will fight with all my might. | Surrender is not a Ranger word. | I will never leave a fallen comrade to fall into the hands of the enemy | and under no circumstances will I ever embarrass my country. || ' +
+        'Readily will I display the intestinal fortitude required | to fight on to the Ranger objective and complete the mission, | though I be the lone survivor. | Rangers lead the way!' },
+    { id: 'screed', week: 1, title: 'Soldier’s Creed', type: 'text',
+      partNames: ['Who I am', 'Warrior Ethos', 'Trained', 'Ready'],
+      note: 'From army.mil/values.',
+      tips: ['It starts and ends with the same line: “I am an American Soldier.”',
+        'Lines 4–7 are the Warrior Ethos: mission first, never accept defeat, never quit, never leave a fallen comrade.',
+        'Three verbs in a row: deploy, engage, and destroy.'],
+      text: 'I am an American Soldier. | I am a warrior and a member of a team. | I serve the people of the United States, and live the Army Values. || ' +
+        'I will always place the mission first. | I will never accept defeat. | I will never quit. | I will never leave a fallen comrade. || ' +
+        'I am disciplined, physically and mentally tough, | trained and proficient in my warrior tasks and drills. | I always maintain my arms, my equipment and myself. | I am an expert and I am a professional. || ' +
+        'I stand ready to deploy, engage, and destroy, | the enemies of the United States of America in close combat. | I am a guardian of freedom and the American way of life. | I am an American Soldier.' },
+    { id: 'gorders', week: 1, title: 'Three General Orders', type: 'text',
+      partNames: ['Orders 1–2', 'Order 3'],
+      note: 'From the 3rd Infantry Division Blue Book (2026), US Army General Orders.',
+      tips: ['Three jobs on guard: guard (1), obey (2), report (3).',
+        'Order 1 ends: quit my post only when properly relieved. Order 3 ends: to the commander of the relief.',
+        'Order 3 reports three things: violations of my special orders, emergencies, and anything not covered in my instructions.'],
+      text: '1. I will guard everything within the limits of my post | and quit my post only when properly relieved. | 2. I will obey my special orders | and perform all my duties in a military manner. || ' +
+        '3. I will report violations of my special orders, emergencies, | and anything not covered in my instructions | to the commander of the relief.' },
+    { id: 'rogers', week: 1, title: 'Rogers’ Standing Orders', type: 'text',
+      partNames: ['Orders 1–3', 'Orders 4–5', 'Orders 6–8', 'Orders 9–10', 'Orders 11–12', 'Orders 13–15', 'Orders 16–17', 'Orders 18–19'],
+      note: 'From the Ranger Handbook (TC 3-21.76, p. xx): “Standing Orders, Rogers’ Rangers, Major Robert Rogers, 1759.” The rough grammar is in the original.',
+      tips: ['It opens with “Don’t forget nothing.” and ends with your hatchet (19).',
+        'On the move (3, 6, 7, 8, 11): sneak up like on a deer, single file so one shot can’t go through two men, spread out abreast in swamps, keep moving till dark, never march home the same way.',
+        'Security (9, 12, 14, 15): half the party awake in camp, a scout 20 yards ahead, on each flank and in the rear, sentries before you eat, up before dawn.',
+        'Truth (4) and prisoners (10): never lie to a Ranger or officer; keep prisoners separate so they can’t cook up a story.',
+        'The fight (17, 18, 19): circle back and ambush the folks that aim to ambush you, kneel or lie down, let him come close, then finish him with your hatchet.'],
+      text: '1. Don’t forget nothing. | 2. Have your musket clean as a whistle, hatchet scoured, | sixty rounds powder and ball, | and be ready to march at a minute’s warning. | 3. When you’re on the march, | act the way you would if you was sneaking up on a deer. | See the enemy first. || ' +
+        '4. Tell the truth about what you see and what you do. | There is an army depending on us for correct information. | You can lie all you please when you tell other folks about the Rangers, | but don’t never lie to a Ranger or officer. | 5. Don’t never take a chance you don’t have to. || ' +
+        '6. When we’re on the march we march single file, | far enough apart so one shot can’t go through two men. | 7. If we strike swamps, or soft ground, | we spread out abreast, so it’s hard to track us. | 8. When we march, we keep moving till dark, | so as to give the enemy the least possible chance at us. || ' +
+        '9. When we camp, half the party stays awake | while the other half sleeps. | 10. If we take prisoners, we keep ’em separate | ’til we have had time to examine them, | so they can’t cook up a story between ’em. || ' +
+        '11. Don’t ever march home the same way. | Take a different route so you won’t be ambushed. | 12. No matter whether we travel in big parties or little ones, | each party has to keep a scout 20 yards ahead, | 20 yards on each flank, and 20 yards in the rear | so the main body can’t be surprised and wiped out. || ' +
+        '13. Every night you’ll be told where to meet | if surrounded by a superior force. | 14. Don’t sit down to eat without posting sentries. | 15. Don’t sleep beyond dawn. | Dawn’s when the French and Indians attack. || ' +
+        '16. Don’t cross a river by a regular ford. | 17. If somebody’s trailing you, make a circle, | come back onto your own tracks, | and ambush the folks that aim to ambush you. || ' +
+        '18. Don’t stand up when the enemy’s coming against you. | Kneel down, lie down, hide behind a tree. | 19. Let the enemy come till he’s almost close enough to touch, | then let him have it | and jump out and finish him up with your hatchet.' },
+
+    { id: 'tlp', week: 2, title: 'Troop Leading Procedures', unit: 'steps', ordered: true, memo: 'Receive Instructions, Make Initial Checks, Complete Important Steps',
+      note: 'Ranger Handbook, Table 2-1. The handbook adds: steps 3 through 8 can be done in any order, or at the same time.',
+      tips: ['Two “Issue” steps: the warning order goes out early (2), the operations order late (7).',
+        'Two “plan” steps: a tentative plan (3), then complete the plan (6).',
+        'In between you move and look: initiate movement (4), conduct reconnaissance (5). It ends with supervise and refine (8).'],
+      items: ['Receive the Mission', 'Issue a Warning Order|issue the warning order|issue a warno|issue the warno|issue warno', 'Make a Tentative Plan|make tentative plan',
+        'Initiate Movement', 'Conduct Reconnaissance|conduct recon', 'Complete the Plan',
+        'Issue the Operations Order|issue the order|issue the opord|issue the operation order|issue opord|issue the operations order',
+        'Supervise and Refine'] },
+    { id: 'opord', week: 2, title: '5 Paragraph OPORD', unit: 'paragraphs', ordered: true, memo: 'See My Execution, Sustain Command',
+      tips: ['Five questions in order: What is going on? (Situation) What do we do? (Mission) How? (Execution) What do we need? (Sustainment) Who is in charge and how do we talk? (Command and Signal)',
+        'The Ranger Handbook says to state the mission twice: who, what, when, where, why.'],
+      items: ['Situation', 'Mission', 'Execution', 'Sustainment', 'Command and Signal'] },
+    { id: 'values', week: 2, title: 'Army Values', tag: 'LDRSHIP',
+      note: 'From army.mil/values. Any order counts.',
+      tips: ['LDRSHIP is LEADERSHIP without the vowels E, A, E. Each remaining letter is one value, in order.',
+        'As a story: be loyal to the team, do your duty, respect others, put yourself last, keep your honor, act with integrity, and find the personal courage to do all of it.'],
+      items: ['Loyalty', 'Duty', 'Respect', 'Selfless Service', 'Honor|honour', 'Integrity', 'Personal Courage'] },
+
+    { id: 'phon1', week: 3, title: 'Phonetic Alphabet A–M', unit: 'letters', ordered: true,
+      labels: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'], ask: ['What word is {l}?', '{t} is which letter?'], labelWord: 'letter',
+      note: 'NATO spells Alfa and Juliett; the Ranger Handbook writes Alpha and Juliet. Spelling never counts here.',
+      tips: ['Every word starts with its own letter, so the letter is your cue: just say the word.',
+        'A–E: Alpha, Bravo, Charlie, Delta, Echo. F–J: Foxtrot, Golf, Hotel, India, Juliet. Then Kilo, Lima, Mike.'],
+      items: ['Alpha|alfa', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot|fox trot', 'Golf', 'Hotel', 'India', 'Juliet|juliett', 'Kilo', 'Lima', 'Mike'] },
+    { id: 'phon2', week: 3, title: 'Phonetic Alphabet N–Z', unit: 'letters', ordered: true,
+      labels: ['N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'], ask: ['What word is {l}?', '{t} is which letter?'], labelWord: 'letter',
+      note: 'Spelling never counts here: X-ray, Xray and Whisky all pass.',
+      tips: ['Every word starts with its own letter, so the letter is your cue: just say the word.',
+        'N–R: November, Oscar, Papa, Quebec, Romeo. S–W: Sierra, Tango, Uniform, Victor, Whiskey. Then X-ray, Yankee, Zulu.'],
+      items: ['November', 'Oscar', 'Papa', 'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform', 'Victor', 'Whiskey|whisky', 'X-ray|xray|x ray', 'Yankee', 'Zulu'] },
+    { id: 'enl', week: 3, title: 'Enlisted Ranks', unit: 'pay grades', ordered: true,
+      labels: ['E-1', 'E-2', 'E-3', 'E-4', 'E-5', 'E-6', 'E-7', 'E-8', 'E-9'], ask: ['What rank is {l}?', '{t} is which pay grade?'], labelWord: 'pay grade',
+      note: 'Ranks and abbreviations from the DoD rank insignia page. Where a grade has two or three ranks, any one of them counts.',
+      tips: ['E-1 and E-2 are both Private (PV1, PV2); E-3 is Private First Class.',
+        'E-4 has two ranks: Specialist and Corporal. Corporal fills a leadership role and outranks Specialist.',
+        'The sergeants climb E-5 to E-7: Sergeant, Staff Sergeant, Sergeant First Class.',
+        'E-8 is Master Sergeant or First Sergeant. E-9 is Sergeant Major, Command Sergeant Major, or the one Sergeant Major of the Army.'],
+      items: ['Private (PV1)|private|pv1', 'Private (PV2)|private|pv2', 'Private First Class (PFC)|private first class|pfc',
+        'Specialist (SPC) / Corporal (CPL)|specialist|corporal|spc|cpl', 'Sergeant (SGT)|sergeant|sgt', 'Staff Sergeant (SSG)|staff sergeant|ssg',
+        'Sergeant First Class (SFC)|sergeant first class|sfc', 'Master Sergeant (MSG) / First Sergeant (1SG)|master sergeant|first sergeant|1st sergeant|msg|1sg',
+        'Sergeant Major (SGM) / Command Sergeant Major (CSM) / Sergeant Major of the Army (SMA)|sergeant major|command sergeant major|sergeant major of the army|sgm|csm|sma'] },
+    { id: 'wo', week: 3, title: 'Warrant Officer Ranks', unit: 'pay grades', ordered: true,
+      labels: ['W-1', 'W-2', 'W-3', 'W-4', 'W-5'], ask: ['What rank is {l}?', '{t} is which pay grade?'], labelWord: 'pay grade',
+      note: 'From the DoD rank insignia page.',
+      tips: ['One Warrant Officer, then four Chief Warrant Officers: the number in the name is the pay grade (CW3 = W-3).',
+        'WO1 serves under a warrant; from CW2 up they are commissioned.'],
+      items: ['Warrant Officer 1 (WO1)|warrant officer 1|warrant officer one|warrant officer|wo1', 'Chief Warrant Officer 2 (CW2)|chief warrant officer 2|chief warrant officer two|cw2',
+        'Chief Warrant Officer 3 (CW3)|chief warrant officer 3|chief warrant officer three|cw3', 'Chief Warrant Officer 4 (CW4)|chief warrant officer 4|chief warrant officer four|cw4',
+        'Chief Warrant Officer 5 (CW5)|chief warrant officer 5|chief warrant officer five|cw5'] },
+    { id: 'off', week: 3, title: 'Officer Ranks', unit: 'pay grades', ordered: true,
+      labels: ['O-1', 'O-2', 'O-3', 'O-4', 'O-5', 'O-6', 'O-7', 'O-8', 'O-9', 'O-10'], ask: ['What rank is {l}?', '{t} is which pay grade?'], labelWord: 'pay grade',
+      note: 'From the DoD rank insignia page. General of the Army is reserved for wartime only.',
+      tips: ['Lieutenants come first, and second comes before first: 2LT is O-1, 1LT is O-2.',
+        'Company grade O-1 to O-3 (2LT, 1LT, CPT), field grade O-4 to O-6 (MAJ, LTC, COL), general officers O-7 and up.',
+        'Generals count their stars: BG 1, MG 2, LTG 3, GEN 4.'],
+      items: ['Second Lieutenant (2LT)|second lieutenant|2nd lieutenant|2lt', 'First Lieutenant (1LT)|first lieutenant|1st lieutenant|1lt', 'Captain (CPT)|captain|cpt',
+        'Major (MAJ)|major|maj', 'Lieutenant Colonel (LTC)|lieutenant colonel|lt col|ltc', 'Colonel (COL)|colonel|col', 'Brigadier General (BG)|brigadier general|bg',
+        'Major General (MG)|major general|mg', 'Lieutenant General (LTG)|lieutenant general|lt gen|ltg', 'General (GEN)|general|gen'] },
+
+    { id: 'hist1', week: 4, title: 'History: 1675 to the Civil War', type: 'facts', unit: 'facts',
+      note: 'From “Ranger History” in the Ranger Handbook (TC 3-21.76, p. xvi).',
+      tips: ['Four names before 1900: Church (1675), Rogers (1756), Morgan and Marion (Revolution), Mosby (Civil War).',
+        'Rogers was first to build Ranger methods into the fighting doctrine of a permanently organized force.'],
+      items: [
+        ['In King Philip’s War (1675), whose Company of Independent Rangers raided hostile Indians?', 'Benjamin Church|church|benjamin church'],
+        ['In 1756, who recruited nine companies of American colonists to fight for the British?', 'Major Robert Rogers|rogers|robert rogers|maj rogers'],
+        ['Rogers’ Rangers fought in which war?', 'The French and Indian War|french and indian war|french and indian'],
+        ['Colonel Daniel Morgan’s Revolutionary War unit was known as …', 'Morgan’s Riflemen|morgans riflemen|morgan riflemen'],
+        ['Francis Marion, the “Swamp Fox,” led which Revolutionary War element?', 'Marion’s Partisans|marions partisans|marion partisans'],
+        ['Who was one of the most outstanding Confederate Rangers of the Civil War?', 'John S. Mosby|mosby|john mosby'],
+        ['By attacking, Mosby believed he could make his enemies guard how many points?', 'A hundred|100|one hundred|hundred']] },
+    { id: 'hist2', week: 4, title: 'History: World War II', type: 'facts', unit: 'facts',
+      note: 'From “Ranger History” in the Ranger Handbook (TC 3-21.76, pp. xvi–xvii).',
+      tips: ['Darby’s Rangers: 1st Ranger Battalion, 19 June 1942, Carrickfergus.',
+        '“Rangers! Lead the way.” Omaha Beach, D-day, said to LTC Max Schneider of the 5th Ranger Battalion.',
+        'Pacific: the 6th Ranger Battalion, back to the Philippines first, and the Cabanatuan prison camp raid.',
+        'Burma: the 5307th Composite Unit (Provisional), Merrill’s Marauders, ending at Myitkyina airfield; they became the 475th Infantry, father of the 75th Ranger Regiment.'],
+      items: [
+        ['Who organized and activated the 1st Ranger Battalion?', 'Major William O. Darby|darby|william darby|william o darby'],
+        ['When was the 1st Ranger Battalion activated?', 'June 19, 1942|19 june 1942|june 19 1942'],
+        ['Where was the 1st Ranger Battalion activated?', 'Carrickfergus, North Ireland|carrickfergus|carrickfergus northern ireland'],
+        ['Fifty of the first Rangers joined British and Canadian commandos in which raid?', 'The Dieppe Raid|dieppe raid|dieppe'],
+        ['Which Ranger battalions fought in North Africa, Sicily, and Italy?', 'The 1st, 3rd, and 4th|1st 3rd and 4th|1 3 and 4|first third and fourth'],
+        ['Which two Ranger battalions landed at Omaha Beach on D-day?', 'The 2nd and 5th|2nd and 5th|2 and 5|second and fifth'],
+        ['Where did the Rangers gain their official motto?', 'Omaha Beach, Normandy|omaha beach|omaha|normandy'],
+        ['The 29th Infantry Division commander said “Rangers! Lead the way.” to whom?', 'Lieutenant Colonel Max Schneider|schneider|max schneider'],
+        ['Which Ranger battalion was first to return to the Philippines?', 'The 6th Ranger Battalion|6th ranger battalion|6th|sixth'],
+        ['The 6th Ranger Battalion freed POWs from which Japanese prison camp?', 'Cabanatuan'],
+        ['What was the 5307th Composite Unit (Provisional) popularly called?', 'Merrill’s Marauders|merrills marauders|merrill marauders'],
+        ['Who commanded Merrill’s Marauders?', 'Brigadier General Frank D. Merrill|merrill|frank merrill'],
+        ['In which country did Merrill’s Marauders fight behind Japanese lines?', 'Burma'],
+        ['Which British general trained the Marauders in long-range penetration in India?', 'Major General Orde C. Wingate|wingate|orde wingate'],
+        ['The climax of the Marauders’ operations was the capture of which airfield?', 'Myitkyina airfield|myitkyina'],
+        ['The Marauders merged into which regiment, the father of the 75th Ranger Regiment?', 'The 475th Infantry Regiment|475th infantry regiment|475th|475']] },
+    { id: 'hist3', week: 4, title: 'History: Korea to today', type: 'facts', unit: 'facts',
+      note: 'From “Ranger History” in the Ranger Handbook (TC 3-21.76, pp. xvii–xix).',
+      tips: ['Korea: the 8th Army Ranger Company first, then 17 Airborne Ranger companies trained at Fort Benning; the first men to wear the Ranger tab.',
+        'Ranger School: in October 1951 GEN J. Lawton Collins had the Infantry School set up a Ranger Department.',
+        'After Vietnam GEN Abrams activated 1st and 2nd Battalions (Ranger), 75th Infantry in 1974; 3rd Battalion and the regimental HQ came in 1984; the name 75th Ranger Regiment in 1986.',
+        'Operations in order: Urgent Fury (Grenada 1983), Just Cause (Panama 1989), Desert Storm (1991), Restore Hope (Somalia 1993), Uphold Democracy (Haiti 1994), Enduring Freedom (2001), Iraqi Freedom (2003).'],
+      items: [
+        ['Which Ranger company was formed soon after the Korean War started in June 1950?', 'The 8th Army Ranger Company|8th army ranger company|8th army|eighth army'],
+        ['Volunteers from which division formed the first eight Airborne Ranger companies?', 'The 82nd Airborne Division|82nd airborne division|82nd airborne|82nd'],
+        ['How many Airborne Ranger companies were activated and trained at Fort Benning?', 'Seventeen|17'],
+        ['Which was the only African-American Ranger unit in Army history?', 'The 2nd Airborne Ranger Company|2nd airborne ranger company|2nd|second'],
+        ['Which Korean War Ranger received the Medal of Honor posthumously?', 'Donn Porter|porter|donn f porter'],
+        ['In October 1951, who directed the Infantry School to set up a Ranger Department?', 'General J. Lawton Collins|collins|lawton collins|j lawton collins'],
+        ['How many Ranger companies served in Vietnam?', 'Fourteen|14'],
+        ['Which Army Chief of Staff activated the 1st and 2nd Battalions (Ranger), 75th Infantry after Vietnam?', 'General Abrams|abrams|creighton abrams'],
+        ['When was the 1st Battalion (Ranger), 75th Infantry activated?', 'February 8, 1974|8 february 1974|feb 8 1974'],
+        ['What was the 1983 invasion of Grenada called?', 'Operation Urgent Fury|urgent fury'],
+        ['In Grenada, Rangers jumped from 500 feet to seize which airfield?', 'Point Salines|point salines airfield'],
+        ['When was the 75th Infantry renamed the 75th Ranger Regiment?', 'February 3, 1986|3 february 1986|feb 3 1986'],
+        ['What was the 1989 operation in Panama called?', 'Operation Just Cause|just cause'],
+        ['Which two Panama airfields did the Rangers assault?', 'Torrijos/Tocumen and Rio Hato|torrijos tocumen and rio hato|rio hato and torrijos tocumen|tocumen and rio hato'],
+        ['Rangers went to Somalia in August 1993 in support of which operation?', 'Operation Restore Hope|restore hope'],
+        ['Rangers went to Afghanistan in October 2001 in support of which operation?', 'Operation Enduring Freedom|enduring freedom|oef'],
+        ['Rangers deployed in March 2003 in support of which operation?', 'Operation Iraqi Freedom|iraqi freedom|oif']],
+      timeline: [['1950', '8th Army Ranger Company forms in Korea'], ['1951', 'Ranger Department at the Infantry School'], ['1974', '1st and 2nd Battalions (Ranger), 75th Infantry'],
+        ['1983', 'Grenada: Operation Urgent Fury'], ['1984', '3rd Battalion and the Regimental HQ'], ['1986', 'Renamed the 75th Ranger Regiment'],
+        ['1989', 'Panama: Operation Just Cause'], ['1991', 'Operation Desert Storm'], ['1993', 'Somalia: Operation Restore Hope'],
+        ['1994', 'Haiti: Operation Uphold Democracy'], ['2001', 'Afghanistan: Operation Enduring Freedom'], ['2003', 'Iraq: Operation Iraqi Freedom']] }
+  ];
+  const WEEKS = [[1, 'Creeds and orders'], [2, 'Plan and lead'], [3, 'Radio and rank'], [4, 'Ranger history']];
+  const KEY = 'ranger-recall-v1';
+  const INT = [0, 10 * 60e3, 60 * 60e3, 5 * 3600e3, 24 * 3600e3, 72 * 3600e3];
+  const LEVELS = [['Learn', 'Meet it a few at a time, build it, type along'], ['Practice', 'Recall it with hints that fade'], ['Master', 'From memory, no hints. Spelling doesn’t count']];
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const split = s => String(s).split('|').map(x => x.trim());
+  const fine = matchMedia('(pointer: fine)').matches;
+  const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const mix = a => { if (a.length < 2) return a.slice(); for (let t = 0; t < 12; t++) { const b = shuffle(a); if (b.some((x, i) => x !== a[i])) return b; } return a.slice().reverse(); };
+  function chunks(arr, size) {
+    const n = Math.max(1, Math.ceil(arr.length / size)), out = []; let s = 0;
+    for (let k = 0; k < n; k++) { const len = Math.round((arr.length - s) / (n - k)); out.push(arr.slice(s, s + len)); s += len; }
+    return out;
+  }
+
+  /* ---------- progress, kept in this browser ---------- */
+  let P = (() => { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.items) return v; } catch (e) {} return { items: {}, lv: {}, xp: 0, days: [], custom: {} }; })();
+  // open = unfinished lessons (added 11-25); older saves have none and start with {}.
+  ['lv', 'custom', 'open'].forEach(k => { if (!P[k] || typeof P[k] !== 'object') P[k] = {}; });
+  P.days = P.days || [];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+  const seen = k => { if (!P.items[k]) P.items[k] = { b: 0, d: Date.now(), n: 0, c: 0 }; };
+  // v: 1 = from memory, 0.5 = with help, 0 = missed. Boxes space the next review further out.
+  function grade(k, v) {
+    const s = P.items[k] || (P.items[k] = { b: 0, d: 0, n: 0, c: 0 });
+    s.n++;
+    if (v >= 1) { s.c++; s.b = Math.min(s.b + 1, INT.length - 1); } else if (v > 0) s.b = Math.max(s.b, 1); else { s.b = 0; s.m = (s.m || 0) + 1; }
+    s.d = Date.now() + INT[s.b];
+  }
+  const isDue = k => P.items[k] && P.items[k].d <= Date.now();
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function streak() {
+    const set = new Set(P.days), d = new Date(); let n = 0;
+    const key = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+    if (!set.has(key(d))) d.setDate(d.getDate() - 1);
+    while (set.has(key(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+
+  /* ---------- matching ---------- */
+  const norm = s => String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/['’‘`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const STOP = new Set(['the', 'a', 'an', 'of', 'and', 'to', 'for', 'in']);
+  const core = n => n.split(' ').filter(w => !STOP.has(w)).join('');
+  function lev(a, b) {
+    if (a === b) return 0;
+    if (!a.length || !b.length) return a.length || b.length;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j), cur = new Array(b.length + 1);
+    for (let i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      [prev, cur] = [cur, prev];
+    }
+    return prev[b.length];
+  }
+  // The board is oral, so spelling never counts: a typed word fits if it is near the word or starts it,
+  // and one word may be missing from answers of three words or more.
+  function wordFits(t, e) {
+    if (t === e) return true;
+    if (e.length <= 3) return t.startsWith(e) && t.length <= e.length + 1;
+    if (t.length >= 4 && (e.startsWith(t) || t.startsWith(e))) return true;
+    return lev(t, e) <= Math.max(1, Math.floor(e.length / 3));
+  }
+  function fit(v, a) {
+    const t = norm(v), n = norm(a); if (!t || !n) return 0;
+    if (t === n || core(t) === core(n)) return 1;
+    if (lev(core(t), core(n)) <= Math.floor(core(n).length / 4)) return 0.9;
+    const tw = t.split(' ').filter(w => !STOP.has(w)), ew = n.split(' ').filter(w => !STOP.has(w)), used = new Set();
+    let hit = 0;
+    ew.forEach(e => { const k = tw.findIndex((w, i) => !used.has(i) && wordFits(w, e)); if (k > -1) { used.add(k); hit++; } });
+    return ew.length && hit >= ew.length - (ew.length >= 3 ? 1 : 0) ? Math.max(0.05, 0.5 + 0.4 * hit / ew.length - 0.05 * (tw.length - used.size)) : 0;
+  }
+  // 'ok' = word for word, 'close' = near enough (counts the same), null = wrong, or it fits another item better.
+  function matchItem(v, accepts, others) {
+    const best = acc => Math.max(0, ...acc.map(a => fit(v, a))), mine = best(accepts);
+    if (!mine) return null;
+    if (mine === 1) return 'ok';
+    return others && others.some(o => best(o) >= mine) ? null : 'close';
+  }
+  const RANKS = [['sergeant major of the army', 'sma'], ['command sergeant major', 'csm'], ['sergeant major', 'sgm'], ['first sergeant', '1sg'], ['1st sergeant', '1sg'],
+    ['sergeant first class', 'sfc'], ['staff sergeant', 'ssg'], ['lieutenant general', 'ltg'], ['lt gen', 'ltg'], ['major general', 'mg'], ['maj gen', 'mg'],
+    ['brigadier general', 'bg'], ['brig gen', 'bg'], ['lieutenant colonel', 'ltc'], ['lt col', 'ltc'], ['first lieutenant', '1lt'], ['1st lieutenant', '1lt'],
+    ['the honorable', 'hon'], ['honorable', 'hon'], ['colonel', 'col'], ['captain', 'cpt'], ['capt', 'cpt'], ['general', 'gen'], ['potus', 'president']];
+  function normName(s) { let n = ' ' + norm(s) + ' '; for (const [f, a] of RANKS) n = n.split(' ' + f + ' ').join(' ' + a + ' '); return n.trim(); }
+  // Names: the last name decides, spelled roughly; rank and first name are optional.
+  function matchName(v, ans, others) {
+    const t = normName(v).split(' ').filter(Boolean); if (!t.length) return null;
+    const cands = t.concat(t.slice(1).map((w, i) => t[i] + w));
+    const dist = a => { const key = normName(a).split(' ').pop(); return Math.min(...cands.map(w => lev(w, key))); };
+    const d = dist(ans);
+    if (d > Math.max(1, Math.floor(normName(ans).split(' ').pop().length / 3))) return null;
+    if (others && others.some(o => dist(o) < d)) return null;
+    return { s: d ? 'close' : 'ok' };
+  }
+  const initials = t => t.split(/\s+/).map(w => w.replace(/^([^A-Za-z0-9]*)([A-Za-z0-9])([A-Za-z0-9’'\-]*)(.*)$/, (m, a, b, c, d) => a + b + '_'.repeat(Math.min(c.length, 9)) + d)).join(' ');
+  const nameHint = t => { const w = t.split(' '); return w[0] + ' ' + initials(w.slice(1).join(' ')); };
+  const firstUp = t => esc(t).replace(/(^|[\s(/“"-])([A-Za-z0-9])/g, '$1<span class="fl">$2</span>');
+
+  /* ---------- build the model ---------- */
+  function parseLine(raw) {
+    const toks = raw.split(/\s+/).filter(Boolean).map(w => {
+      const m = w.match(/^(.*?)\{([^}]+)\}(.*)$/);
+      const alts = m ? m[2].split('/') : [w], word = m ? m[1] + alts[0] + m[3] : w;
+      // An order's number ("12.") places itself; you type the words.
+      const ks = /^\d+\.$/.test(w) ? [] : alts.map(a => norm(a).replace(/ /g, '')[0]).filter(Boolean);
+      return { w: word, k: ks };
+    });
+    return { toks, text: toks.map(t => t.w).join(' ') };
+  }
+  function prep(sec) {
+    sec.type = sec.type || 'list';
+    if (sec.type === 'custom') { const t = (P.custom[sec.id] || '').trim(); sec.ready = !!t; sec.text = t ? t.split(/\n+/).map(s => s.trim()).filter(Boolean).join(' | ') : ''; }
+    if (sec.type === 'list' && !sec.prepped) {
+      sec.items = sec.items.map(it => {
+        const [t, sub] = Array.isArray(it) ? it : [it, null], a = split(t);
+        return { text: a[0], accepts: a, sub: sub ? sub.map(s => { const b = split(s); return { text: b[0], accepts: b }; }) : null };
+      });
+      if (sec.memo) {
+        const words = sec.memo.split(/\s+/).map(w => w.replace(/[^A-Za-z]/g, '')).filter(w => w && w !== 'and');
+        sec.memoWords = sec.memoMap || (words.length === sec.items.length ? words : null);
+      }
+    }
+    if (sec.type === 'facts' && !sec.prepped) sec.items = sec.items.map(([q, t]) => { const a = split(t); return { q, text: a[0], accepts: a }; });
+    if (sec.type === 'table' && !sec.prepped) sec.rows = sec.rows.map(r => { const a = split(r[0]); return { cue: a[0], accepts: a, cells: r.slice(1) }; });
+    sec.prepped = true;
+    // "||" splits a long passage into parts; "|" splits lines.
+    const partsRaw = (sec.type === 'text' || sec.ready) ? sec.text.split('||').map(p => split(p).filter(Boolean)) : [];
+    sec.lines = partsRaw.flat().map(parseLine);
+    let at = 0;
+    sec.parts = partsRaw.map(p => p.map(() => at++));
+    sec.keys = sec.type === 'facts' ? sec.items.map((_, i) => `${sec.id}:${i}`) : sec.type === 'list' ? sec.items.flatMap((it, i) => it.sub ? [`${sec.id}:${i}`, `${sec.id}:${i}s`] : [`${sec.id}:${i}`])
+      : sec.type === 'table' ? sec.rows.flatMap((r, ri) => r.cells.map((c, ci) => c ? `${sec.id}:${ri}.${ci}` : null).filter(Boolean))
+      : sec.lines.map((_, i) => `${sec.id}:${i}`);
+  }
+  SECTIONS.forEach(prep);
+  const BY = Object.fromEntries(SECTIONS.map(s => [s.id, s]));
+  // A fingerprint of the content: an unfinished lesson saved before a content change is dropped, never replayed.
+  const VER = [...JSON.stringify(SECTIONS)].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 7);
+  const usable = s => s.type !== 'custom' || s.ready;
+  const label = (sec, i) => sec.labels ? sec.labels[i] : String(i + 1);
+  // Lists may be said in any order, except the ones marked ordered (TLP, OPORD, phonetic alphabet, ranks).
+  const ordered = sec => !!sec.ordered;
+  const acroOf = sec => { const l = (sec.tag || '').replace(/[^A-Z]/g, ''); return sec.items && l.length === sec.items.length ? l : ''; };
+  const groupOf = (sec, i) => sec.groups.filter(g => g[0] <= i).pop()[1];
+  const isText = s => s.type === 'text' || s.type === 'custom';
+  const groupName = s => (WEEKS.find(w => w[0] === s.week) || [0, ''])[1];
+  const countLabel = s => isText(s) ? `${s.lines.length} lines` : s.type === 'table' ? `${s.keys.length} names` : `${s.items.length} ${s.unit || 'items'}`;
+  const lvOf = s => P.lv[s.id] || 0;
+  // A passage split into parts gets one level per part plus "All together"; everything else has Learn / Practice / Master.
+  const multi = s => !!(s.parts && s.parts.length > 1);
+  const levelsOf = s => multi(s) ? s.parts.length + 1 : 3;
+  const levelNames = s => multi(s) ? s.parts.map((p, k) => [s.partNames ? s.partNames[k] : `Part ${k + 1}`, `Lines ${p[0] + 1}–${p[p.length - 1] + 1}`])
+    .concat([['All together', 'Every part, from memory']]) : LEVELS;
+  const levelTitle = (s, lv) => multi(s) ? levelNames(s)[lv - 1][0] : `Level ${lv} · ${LEVELS[lv - 1][0]}`;
+  const dueOf = s => s.keys.filter(isDue).length;
+  // Remembered now = got right before and not due again yet, so it shrinks as items come due.
+  const remembered = k => { const s = P.items[k]; return !!s && s.b >= 1 && s.d > Date.now(); };
+  const memOf = s => s.keys.length ? s.keys.filter(remembered).length / s.keys.length : 0;
+
+  /* ---------- content blocks (study + intro) ---------- */
+  function memoHTML(sec, idx) {
+    if (!sec.memo) return '';
+    const on = new Set((idx || []).map(i => sec.memoWords && sec.memoWords[i]).filter(Boolean).map(w => w.replace(/[^A-Za-z]/g, '')));
+    return `<div><p class="memo-l">Memory sentence</p><p class="memo">${sec.memo.split(/\s+/).map(w => {
+      const bare = w.replace(/[^A-Za-z]/g, '');
+      return `<span class="mw${on.has(bare) ? ' on' : ''}"><b>${esc(w[0])}</b>${esc(w.slice(1))}</span>`;
+    }).join(' ')}</p></div>`;
+  }
+  function rowsHTML(sec, idx) {
+    if (sec.type === 'table') return (idx || sec.rows.map((_, i) => i)).map(ri => {
+      const r = sec.rows[ri];
+      return `<div class="trow3"><div class="cue">${esc(r.cue)}</div>${r.cells.map((c, ci) => c ? `<div class="nm"><small>${esc(sec.head[ci + 1])}</small>${esc(c)}</div>` : '<div class="nm dash" aria-hidden="true">—</div>').join('')}</div>`;
+    }).join('');
+    if (isText(sec)) {
+      const line = (i, k) => `<span${k && /^\d+\.$/.test(sec.lines[i].toks[0].w) ? ' class="nb"' : ''}>${esc(sec.lines[i].text)}</span>`;
+      if (idx) return `<p class="ptext">${idx.map(line).join('')}</p>`;
+      if (!multi(sec)) return `<p class="ptext">${sec.lines.map(line).join('')}</p>`;
+      return sec.parts.map((pt, k) => `<p class="ptext"><b class="pn">${esc(levelNames(sec)[k][0])}</b>${pt.map(line).join('')}</p>`).join('');
+    }
+    if (sec.type === 'facts') return (idx || sec.items.map((_, i) => i)).map(i => `<div class="irow"><span class="num">${i + 1}</span><div class="itx fact"><small>${esc(sec.items[i].q)}</small><span>${esc(sec.items[i].text)}</span></div></div>`).join('');
+    return (idx || sec.items.map((_, i) => i)).map(i => {
+      const it = sec.items[i], g = sec.groups && sec.groups.find(x => x[0] === i), mw = sec.memoWords && sec.memoWords[i];
+      return (g ? `<div class="grp">${esc(g[1])}</div>` : '') + `<div class="irow"><span class="num">${ordered(sec) ? label(sec, i) : '•'}</span><div class="itx">${mw ? `<span class="mchip">${esc(mw)}</span>` : ''}<span>${firstUp(it.text)}</span>${it.sub ? `<ul class="subl">${it.sub.map(s => `<li>${esc(s.text)}</li>`).join('')}</ul>` : ''}</div></div>`;
+    }).join('');
+  }
+
+  const tipsHTML = sec => sec.tips ? `<div class="tips"><p class="memo-l">Memory tips</p><ul>${sec.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : '';
+  // Memory cue for the NO-GO bar: the item's word in the memory sentence, its acronym letter or group, and a tip that names it.
+  const CUE_SKIP = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'which', 'will', 'your', 'their', 'there', 'other', 'into', 'are', 'not', 'all', 'one', 'who', 'his', 'him', 'them', 'such']);
+  function cueFor(ex) {
+    const s = ex.sec, out = [], ac = acroOf(s);
+    const one = s.type === 'list' && ex.key && !ex.key.endsWith('s') ? parseInt(ex.key.split(':')[1], 10) : -1;
+    if (s.memo) out.push(`Memory sentence: <b>${esc(s.memo)}</b>${one >= 0 && s.memoWords && s.memoWords[one] ? ` (“${esc(s.memoWords[one])}” = ${esc(s.items[one].text)})` : ''}`);
+    else if (ac) out.push(`<b>${esc(s.tag)}</b>${one >= 0 ? `: letter ${one + 1} is <b>${ac.charAt(one)}</b>` : ''}`);
+    if (s.groups && one >= 0) out.push(`${esc(s.items[one].text)} is <b>${esc(groupOf(s, one))}</b>.`);
+    const words = (exAnswer(ex) + ' ' + (s.groups && one >= 0 ? groupOf(s, one) : '')).toLowerCase().match(/[a-z]{3,}/g) || [];
+    const tip = (s.tips || []).find(t => words.some(w => !CUE_SKIP.has(w) && new RegExp(`\\b${w}`, 'i').test(t)));
+    if (tip) out.push(esc(tip));
+    return out.length ? `<div class="fcue"><span class="memo-l">Memory cue</span>${out.map(x => `<div>${x}</div>`).join('')}</div>` : '';
+  }
+
+  /* ---------- exercises ---------- */
+  const shape = (sec, t) => sec.names ? nameHint(t) : initials(t);
+  function hintFor(sec, i) { const mw = sec.memoWords && sec.memoWords[i]; return (mw ? `“${mw}” · ` : '') + shape(sec, sec.items[i].text); }
+  function askItem(sec, i, mode, show) {
+    const it = sec.items[i], key = `${sec.id}:${i}`;
+    // Labelled lists (letters, pay grades) ask with their own wording: sec.ask = [label → item, item → label].
+    const lw = sec.labelWord || 'class', tq = (q, l, t) => q.replace('{l}', l).replace('{t}', t);
+    const cls = j => [sec.labels[j], String(j + 1), lw + ' ' + sec.labels[j], lw + ' ' + (j + 1)];
+    if (mode === 'rev') return { t: 'ask', sec, key, q: sec.ask ? tq(sec.ask[1], sec.labels[i], it.text) : `${it.text} is which class?`, accepts: cls(i), others: sec.labels.map((_, j) => j).filter(j => j !== i).map(cls),
+      answer: sec.ask ? sec.labels[i] : `Class ${sec.labels[i]}`, hint: `It is #${i + 1} in the list` };
+    if (mode === 'memo' && !(sec.memoWords && sec.memoWords[i])) mode = 'num';
+    const base = { t: 'ask', sec, key, accepts: it.accepts, others: sec.items.filter((_, j) => j !== i).map(x => x.accepts), answer: it.text, hint: hintFor(sec, i), show };
+    if (mode === 'num') return { ...base, q: sec.ask ? tq(sec.ask[0], sec.labels[i], it.text) : sec.labels ? `What is Class ${sec.labels[i]}?` : `What is #${i + 1}?` };
+    if (mode === 'memo') return { ...base, q: `“${sec.memoWords[i]}” stands for …`, memoIdx: i };
+    return { ...base, q: i ? 'What comes next?' : 'What comes first?', ctx: i ? `<b>${label(sec, i - 1)}.</b> ${esc(sec.items[i - 1].text)}  →` : '' };
+  }
+  function askCell(sec, r, c, show) {
+    const row = sec.rows[r], ans = row.cells[c];
+    const q = r < 4 ? (c ? `Who is the NCO alongside the ${row.cue}?` : `Who is the ${row.cue}?`) : !row.cells[0] ? `Who is the ${row.cue}?` : `Who is the ${c ? 'NCO' : 'commander'} of ${row.cue}?`;
+    return { t: 'ask', sec, key: `${sec.id}:${r}.${c}`, q, name: true, answer: ans, others: sec.rows.flatMap(x => x.cells).filter(x => x && x !== ans), hint: nameHint(ans), show };
+  }
+  function askPos(sec, r, c) {
+    const row = sec.rows[r], ans = row.cells[c];
+    return { t: 'ask', sec, key: `${sec.id}:${r}.${c}`, q: !row.cells[0] ? `${ans} is the …` : `${ans} is the ${c ? 'NCO' : 'commander'} of …`, accepts: row.accepts, others: sec.rows.filter((_, j) => j !== r).map(x => x.accepts), answer: row.cue, hint: initials(row.cue) };
+  }
+  const listRows = (sec, idx, show) => idx.map(i => ({ key: `${sec.id}:${i}`, text: sec.items[i].text, accepts: sec.items[i].accepts, label: label(sec, i), hint: show ? hintFor(sec, i) : initials(sec.items[i].text), shown: show }));
+  const subEx = (sec, i, show) => ({ t: 'recite', sec, key: `${sec.id}:${i}s`, title: `Under “${sec.items[i].text}”`,
+    rows: sec.items[i].sub.map((s, j) => ({ text: s.text, accepts: s.accepts, label: String(j + 1), hint: initials(s.text), shown: show })) });
+  const orderList = (sec, idx) => ({ t: 'order', sec, title: idx.length === sec.items.length ? 'Tap them in order' : `Tap ${label(sec, idx[0])}–${label(sec, idx[idx.length - 1])} in order`, items: idx.map(i => ({ text: sec.items[i].text, label: label(sec, i) })) });
+  const orderPos = (sec, idx) => ({ t: 'order', sec, title: 'Put the chain in order, top to bottom', items: idx.map(ri => ({ text: sec.rows[ri].cue, label: String(ri + 1) })) });
+
+  // Cues for one item that do not depend on its position: memory sentence word, group + first letter, acronym letter, word shape.
+  function askCue(sec, i, show) {
+    const it = sec.items[i], base = { t: 'ask', sec, key: `${sec.id}:${i}`, accepts: it.accepts, others: sec.items.filter((_, j) => j !== i).map(x => x.accepts), answer: it.text, hint: hintFor(sec, i), show };
+    if (sec.memoWords && sec.memoWords[i]) return { ...base, q: `“${sec.memoWords[i]}” stands for …`, memoIdx: i };
+    if (sec.groups) return { ...base, q: sec.names ? `Name the ${sec.groupNoun[groupOf(sec, i)]} whose last name starts with “${it.text.split(' ').pop()[0]}”`
+      : `Name the ${sec.groupNoun[groupOf(sec, i)]} that starts with “${it.text[0]}”` };
+    if (acroOf(sec)) return { ...base, q: 'What does the highlighted letter stand for?', acroIdx: i };
+    return { ...base, q: `Which one looks like “${initials(it.text)}”?` };
+  }
+  // Lists where order does not matter: learn them a few at a time (by group if they have groups), then name them in any order.
+  function genFree(sec, lv) {
+    const n = sec.items.length, all = sec.items.map((_, i) => i), out = [];
+    const sets = sec.groups ? sec.groups.map(g => all.filter(i => groupOf(sec, i) === g[1])) : [all];
+    const recallAll = show => sets.forEach(ix => out.push({ t: 'recall', sec, idx: ix, show,
+      title: sec.groups ? `${groupOf(sec, ix[0])}: name all ${ix.length}, any order` : `Name all ${n}, any order` }));
+    if (lv === 1) {
+      (sec.groups ? sets : chunks(all, n <= 4 ? n : n <= 6 ? 3 : 4)).forEach(c => { out.push({ t: 'intro', sec, idx: c }); c.forEach(i => out.push(askCue(sec, i, true))); });
+      if (sec.groups) out.push({ t: 'sort', sec });
+      recallAll(true);
+    } else if (lv === 2) {
+      shuffle(all).forEach(i => out.push(askCue(sec, i, false)));
+      if (sec.groups) out.push({ t: 'sort', sec });
+      recallAll(false);
+    } else {
+      recallAll(false);
+      if (sec.groups) out.push({ t: 'sort', sec });
+      shuffle(all).slice(0, Math.min(3, n)).forEach(i => out.push(askCue(sec, i, false)));
+    }
+    return out;
+  }
+  function genList(sec, lv) {
+    if (!ordered(sec)) return genFree(sec, lv);
+    const n = sec.items.length, all = sec.items.map((_, i) => i), subs = all.filter(i => sec.items[i].sub), out = [];
+    if (lv === 1) {
+      let learned = [];
+      chunks(all, n <= 4 ? n : n <= 6 ? 3 : 4).forEach(c => {
+        out.push({ t: 'intro', sec, idx: c });
+        learned = learned.concat(c);
+        if (learned.length > 1) out.push(orderList(sec, learned));
+        c.forEach(i => out.push(askItem(sec, i, 'next', true)));
+      });
+      if (sec.groups) out.push({ t: 'sort', sec });
+      subs.forEach(i => out.push(subEx(sec, i, true)));
+      out.push({ t: 'recite', sec, title: 'Now the whole list', rows: listRows(sec, all, true) });
+    } else if (lv === 2) {
+      out.push(orderList(sec, all));
+      shuffle(all).forEach((i, k) => out.push(askItem(sec, i, k % 3 === 0 ? 'memo' : k % 3 === 1 ? 'next' : 'num', false)));
+      if (sec.labels) shuffle(all).slice(0, 3).forEach(i => out.push(askItem(sec, i, 'rev')));
+      if (sec.groups) out.push({ t: 'sort', sec });
+      subs.forEach(i => out.push(subEx(sec, i, false)));
+      out.push({ t: 'recite', sec, title: 'The whole list, in order', rows: listRows(sec, all, false) });
+    } else {
+      out.push({ t: 'recite', sec, title: 'From memory, in order', rows: listRows(sec, all, false) });
+      subs.forEach(i => out.push(subEx(sec, i, false)));
+      shuffle(all).slice(0, Math.min(4, n)).forEach(i => out.push(askItem(sec, i, sec.labels ? 'rev' : 'num', false)));
+      if (sec.groups) out.push({ t: 'sort', sec });
+    }
+    return out;
+  }
+  function genTable(sec, lv) {
+    const all = sec.rows.map((_, i) => i), cells = [], out = [];
+    sec.rows.forEach((r, ri) => r.cells.forEach((c, ci) => { if (c) cells.push([ri, ci]); }));
+    if (lv === 1) {
+      let learned = [];
+      chunks(all, 4).forEach(c => {
+        out.push({ t: 'intro', sec, idx: c });
+        learned = learned.concat(c);
+        c.forEach(ri => sec.rows[ri].cells.forEach((cv, ci) => { if (cv) out.push(askCell(sec, ri, ci, true)); }));
+        if (learned.length > 1) out.push(orderPos(sec, learned));
+      });
+    } else if (lv === 2) {
+      out.push(orderPos(sec, all));
+      shuffle(cells).forEach(([r, c]) => out.push(askCell(sec, r, c, false)));
+    } else {
+      shuffle(cells).forEach(([r, c], k) => out.push(k % 4 === 3 && r >= 4 ? askPos(sec, r, c) : askCell(sec, r, c, false)));
+      out.push(orderPos(sec, all));
+    }
+    return out;
+  }
+  // Passages: a long one is learned one part per level, and inside a part one line at a time:
+  // read the line, build it, then type it after the lines before it (the new line half shown).
+  function genText(sec, lv) {
+    const out = [], all = sec.lines.map((_, i) => i), parts = multi(sec) ? sec.parts : [all];
+    const prev = li => li ? sec.lines[li - 1].text : '';
+    const cold = (lis, title) => out.push({ t: 'letters', sec, lis, title, ctx: prev(lis[0]) });
+    const nexts = lis => lis.forEach(li => cold([li], li ? 'What comes next?' : 'How does it start?'));
+    const learn = part => {
+      part.forEach((li, k) => {
+        out.push({ t: 'intro', sec, idx: [li], ctx: prev(li) });
+        out.push({ t: 'build', sec, li });
+        out.push({ t: 'letters', sec, lis: part.slice(0, k + 1), ctx: prev(part[0]), fade: part.slice(0, k + 1).map((_, j) => j === k ? 'half' : 'none'),
+          title: k ? 'From the top: the new line is half shown' : 'Type it: half the words are shown' });
+      });
+      if (part.length > 1) cold(part, 'The whole part, from memory');
+    };
+    if (multi(sec)) {
+      if (lv <= parts.length) { if (lv > 1) cold(parts[lv - 2], 'Warm up: the part before'); learn(parts[lv - 1]); }
+      else parts.forEach((part, k) => cold(part, `${levelNames(sec)[k][0]} (${k + 1} of ${parts.length}), from memory`));
+    } else if (lv === 1) learn(all);
+    else if (lv === 2) { nexts(shuffle(all)); cold(all, 'The whole thing, from memory'); }
+    else { cold(all, 'The whole thing, from memory'); nexts(shuffle(all.slice(1)).slice(0, 2)); }
+    return out;
+  }
+  // History facts: learn three at a time and answer each with the hint showing, then answer them all cold;
+  // a timeline, if the skill has one, is put in order six dates at a time.
+  const askFact = (sec, i, show) => { const it = sec.items[i];
+    return { t: 'ask', sec, key: `${sec.id}:${i}`, q: it.q, accepts: it.accepts, others: sec.items.filter((_, j) => j !== i).map(x => x.accepts), answer: it.text, hint: initials(it.text), show }; };
+  const timeline = sec => sec.timeline ? chunks(sec.timeline, 6).map(c => ({ t: 'order', sec, title: 'Put them in time order', items: c.map(([y, e]) => ({ text: e, label: y })) })) : [];
+  function genFacts(sec, lv) {
+    const all = sec.items.map((_, i) => i), out = [];
+    if (lv === 1) chunks(all, 3).forEach(c => { out.push({ t: 'intro', sec, idx: c }); c.forEach(i => out.push(askFact(sec, i, true))); });
+    else shuffle(all).forEach(i => out.push(askFact(sec, i, false)));
+    return lv === 3 ? timeline(sec).concat(out) : out.concat(timeline(sec));
+  }
+  const gen = (sec, lv) => sec.type === 'table' ? genTable(sec, lv) : sec.type === 'facts' ? genFacts(sec, lv) : isText(sec) ? genText(sec, lv) : genList(sec, lv);
+
+  function exForKey(k) {
+    const [id, rest] = k.split(':'), sec = BY[id];
+    if (!sec || !usable(sec)) return null;
+    if (sec.type === 'table') { const [r, c] = rest.split('.').map(Number); if (!sec.rows[r] || !sec.rows[r].cells[c]) return null; return Math.random() < 0.25 && r >= 4 ? askPos(sec, r, c) : askCell(sec, r, c, false); }
+    const i = parseInt(rest, 10);
+    if (isText(sec)) { if (!sec.lines[i]) return null; return { t: 'letters', sec, lis: [i], ctx: i ? sec.lines[i - 1].text : '', title: i ? 'What comes next?' : 'How does it start?' }; }
+    if (!sec.items[i]) return null;
+    if (sec.type === 'facts') return askFact(sec, i, false);
+    if (rest.endsWith('s')) return sec.items[i].sub ? subEx(sec, i, false) : null;
+    if (!ordered(sec)) return askCue(sec, i, false);
+    const modes = ['num', 'next'].concat(sec.memoWords && sec.memoWords[i] ? ['memo'] : [], sec.labels ? ['rev'] : []);
+    return askItem(sec, i, modes[Math.floor(Math.random() * modes.length)], false);
+  }
+  // Trouble spots: the 10 most-missed items (a miss = wrong, or the answer had to be shown).
+  const trouble = () => Object.keys(P.items).filter(k => (P.items[k].m || 0) > 0 && exForKey(k))
+    .sort((a, b) => P.items[b].m - P.items[a].m || P.items[a].b - P.items[b].b).slice(0, 10);
+  function genReview() {
+    const now = Date.now(), known = Object.keys(P.items).filter(k => exForKey(k));
+    let keys = known.filter(k => P.items[k].d <= now).sort((a, b) => P.items[a].b - P.items[b].b || P.items[a].d - P.items[b].d);
+    if (keys.length < 8) keys = keys.concat(shuffle(known.filter(k => !keys.includes(k))).sort((a, b) => P.items[a].b - P.items[b].b).slice(0, 8 - keys.length));
+    return shuffle(keys.slice(0, 12)).map(exForKey).filter(Boolean);
+  }
+
+  /* ---------- lesson engine ---------- */
+  const app = $('#app');
+  let L = null;
+  // An unfinished lesson is kept after every step, one per skill plus one review and one drill, so leaving
+  // mid-way (Quit, closing the tab, the phone dropping the page) loses nothing. Anything odd = a fresh start.
+  const pack = e => ({ ...e, sec: e.sec.id });
+  const unpack = e => { if (!e || !BY[e.sec] || !RENDER[e.t]) throw new Error('stale'); return { ...e, sec: BY[e.sec] }; };
+  const openOf = slot => { const o = P.open[slot]; return o && o.v === VER && o.done > 0 && Array.isArray(o.queue) && o.queue.length ? o : null; };
+  const openTxt = o => `${o.done}/${o.done + o.queue.length}`;
+  function keep() {
+    P.open[L.slot] = { v: VER, lv: L.lv, at: Date.now(), ms: Date.now() - L.t0, done: L.done, graded: L.graded, right: L.right, queue: L.queue.map(pack), misses: L.misses.map(pack) };
+    Object.keys(P.open).sort((a, b) => (P.open[b].at || 0) - (P.open[a].at || 0)).slice(6).forEach(k => delete P.open[k]);
+    save();
+  }
+  // keys = a trouble drill on exactly those items; no sec and no keys = spaced review.
+  function startLesson(sec, lv, keys) {
+    const slot = sec ? sec.id : keys ? 'drill' : 'review', o = P.open[slot];
+    let R = null;
+    if (o && o.v === VER && o.lv === lv) try {
+      R = { sec, lv, drill: !!keys, slot, queue: o.queue.map(unpack), done: +o.done || 0, graded: +o.graded || 0, right: +o.right || 0, t0: Date.now() - (+o.ms || 0), key: null, cont: null, misses: o.misses.map(unpack) };
+      if (!R.queue.length) R = null;
+    } catch (e) { R = null; }
+    if (!R) {
+      const queue = sec ? gen(sec, lv) : keys ? keys.map(exForKey).filter(Boolean) : genReview();
+      if (!queue.length) return;
+      R = { sec, lv, drill: !!keys, slot, queue, done: 0, graded: 0, right: 0, t0: Date.now(), key: null, cont: null, misses: [] };
+    }
+    L = R;
+    document.body.classList.add('lesson-on');
+    app.innerHTML = `<div class="lesson" id="lesson"><div class="ltop"><button class="lx" id="lx" aria-label="Quit lesson">×</button><span class="lbar"><i></i></span><span class="lcount mono"></span></div><div class="lbody" id="lbody"></div></div>
+      <div class="fbar" id="fbar" hidden><div class="wrap fin"><div class="fmsg" aria-live="polite"><span class="fgo"></span><div class="ftext"></div></div><button class="btn pri" id="fcont">Continue</button></div></div>`;
+    const lx = $('#lx');
+    lx.onclick = () => {
+      if (lx.dataset.arm || !L) { go(sec ? 'skill' : 'review', sec && sec.id); return; }
+      lx.dataset.arm = '1'; lx.textContent = 'Quit?'; lx.classList.add('arm');
+      setTimeout(() => { if (lx.isConnected) { delete lx.dataset.arm; lx.textContent = '×'; lx.classList.remove('arm'); } }, 2500);
+    };
+    $('#fcont').onclick = () => L && L.cont && L.cont();
+    window.scrollTo(0, 0);
+    nextEx();
+  }
+  function nextEx() {
+    if (!L) return;
+    $('#fbar').hidden = true;
+    L.key = null; L.cont = null;
+    const total = L.done + L.queue.length;
+    $('.lbar i').style.width = (L.done / total * 100) + '%';
+    $('.lcount').textContent = `${Math.min(L.done + 1, total)}/${total}`;
+    if (!L.queue.length) return complete();
+    keep();
+    const ex = L.queue[0], host = $('#lbody');
+    host.innerHTML = '';
+    $('#lesson').classList.toggle('typing', ex.t === 'letters');
+    RENDER[ex.t](ex, host, res => resolve(ex, res));
+    window.scrollTo(0, 0);
+  }
+  function resolve(ex, res) {
+    if (!L || L.queue[0] !== ex) return;
+    (res.keys || []).forEach(([k, v]) => grade(k, v));
+    // Move on now (not on Continue), so a lesson left on the GO / NO-GO bar resumes at the next question.
+    L.queue.shift(); L.done++;
+    if (res.intro) { nextEx(); return; }
+    L.graded++; if (res.ok) L.right++; else L.misses.push(ex);
+    // A miss comes back two questions later, not at the very end.
+    if (!res.ok && !ex.again) L.queue.splice(Math.min(2, L.queue.length), 0, { ...ex, again: true });
+    keep();
+    const fb = $('#fbar');
+    fb.hidden = false; fb.classList.toggle('no', !res.ok);
+    $('.fgo', fb).textContent = res.ok ? 'GO' : 'NO-GO';
+    $('.ftext', fb).innerHTML = (res.msg || '') + (res.ok ? '' : cueFor(ex));
+    L.cont = nextEx;
+    L.key = e => { if (e.key === 'Enter') { e.preventDefault(); L.cont(); } };
+    $('#fcont').focus({ preventScroll: true });
+  }
+  function complete() {
+    const sec = L.sec, lv = L.lv, drill = L.drill, acc = L.graded ? Math.round(L.right / L.graded * 100) : 100, low = acc < 60;
+    const xp = 10 + (acc === 100 ? 5 : 0);
+    P.xp = (P.xp || 0) + xp;
+    if (!P.days.includes(today())) P.days.push(today());
+    if (sec && lv > lvOf(sec)) P.lv[sec.id] = lv;
+    delete P.open[L.slot];
+    save();
+    const t = mmss(Date.now() - L.t0), weak = [...new Set(L.misses.map(m => m.sec.title + ' · ' + exQ(m) + '|' + exAnswer(m)))].slice(0, 8);
+    const nextLv = sec && lv < levelsOf(sec) ? lv + 1 : 0;
+    L = null;
+    document.body.classList.remove('lesson-on');
+    $('#lesson').classList.remove('typing');
+    $('#lbody').innerHTML = `<div class="done"><div class="stamp${low ? ' retrain' : ''}">${low ? 'RETRAIN' : 'GO'}</div>
+      <h2 class="lq">${sec ? `${levelTitle(sec, lv)} complete` : drill ? 'Trouble drill done' : 'Review done'}</h2><p class="sub">${sec ? esc(sec.title) : drill ? 'Your most-missed items' : 'Mixed review across everything you have started'}</p>
+      <div class="dstats"><div><b class="mono">${acc}%</b><span>right first time</span></div><div><b class="mono">+${xp}</b><span>XP</span></div><div><b class="mono">${t}</b><span>time</span></div></div>
+      ${low ? '<p class="sub">Lots of misses. Run this level once more before moving on.</p>' : ''}
+      ${weak.length ? `<ul class="weak">${weak.map(w => { const [q, a] = w.split('|'); return `<li><small>${esc(q)}</small>${esc(a)}</li>`; }).join('')}</ul>` : ''}
+      <div class="lact dact">${!sec ? `<button class="btn gold" id="again">${drill ? 'Drill again' : 'Review again'}</button>` : low ? '<button class="btn gold" id="again">Run it again</button>' : nextLv ? `<button class="btn gold" id="nextlv">Next: ${levelTitle(sec, nextLv)}</button>` : ''}
+      <button class="btn${!sec || low || nextLv ? '' : ' gold'}" data-go="path">Back to path</button></div></div>`;
+    $('.lcount').textContent = ''; $('.lbar i').style.width = '100%'; $('#fbar').hidden = true;
+    const a = $('#again'), n = $('#nextlv');
+    if (a) a.onclick = () => sec ? startLesson(sec, lv) : !drill ? startLesson(null, 0) : trouble().length ? startLesson(null, 0, trouble()) : go('review');
+    if (n) n.onclick = () => startLesson(sec, nextLv);
+    const f = a || n || $('.done [data-go]'); if (f) f.focus({ preventScroll: true });
+  }
+  const exQ = ex => ex.q || ex.title || (ex.t === 'build' ? 'Build the line' : 'Sort them');
+  const exAnswer = ex => ex.answer || (ex.t === 'build' ? ex.sec.lines[ex.li].text : ex.t === 'letters' ? ex.lis.map(li => ex.sec.lines[li].text).join(' ')
+    : ex.t === 'order' ? ex.items.map(x => x.text).join(' → ') : ex.t === 'recite' ? ex.rows.map(r => r.text).join(', ')
+    : ex.t === 'recall' ? ex.idx.map(i => ex.sec.items[i].text).join(', ')
+    : ex.sec.groups.map(g => `${g[1]}: ${ex.sec.items.filter((_, i) => groupOf(ex.sec, i) === g[1]).map(it => it.text).join(', ')}`).join(' · '));
+  document.addEventListener('keydown', e => { if (L && L.key) L.key(e); });
+  window.PUR = { get L() { return L; }, BY, matchItem, matchName, levels: id => levelsOf(BY[id]) };
+
+  const head = (ex, q, plain) => `<p class="eyebrow">${esc(ex.sec.title)}</p><h2 class="lq${plain ? ' plain' : ''}">${q}</h2>`;
+  const RENDER = {
+    intro(ex, host, done) {
+      const s = ex.sec, idx = ex.idx, whole = s.type === 'list' ? idx.length === s.items.length : false;
+      const title = isText(s) ? (idx.length === 1 ? 'New line: read it out loud' : 'Read it out loud') : s.type === 'table' ? `Meet the chain: ${esc(s.rows[idx[0]].cue)} to ${esc(s.rows[idx[idx.length - 1]].cue)}`
+        : !ordered(s) && s.groups ? `Learn: ${groupOf(s, idx[0])} (${idx.length})`
+        : whole ? `Learn all ${idx.length}` : ordered(s) ? `Learn ${label(s, idx[0])}–${label(s, idx[idx.length - 1])}` : `Learn ${idx.length} of ${s.items.length}`;
+      const hook = idx[0] === 0 ? tipsHTML(s) : '';
+      const acro = !s.memo && s.type === 'list' && !s.tag ? `<p class="hint">First letters: ${idx.map(i => s.items[i].text[0]).join(' · ')}</p>` : s.tag ? `<p class="hint">${esc(s.tag)}</p>` : '';
+      host.innerHTML = `<p class="eyebrow">New · ${esc(s.title)}</p><h2 class="lq">${title}</h2>${memoHTML(s, idx)}${acro}${hook}
+        ${ex.ctx ? `<p class="ctx">After: ${esc(ex.ctx)}</p>` : ''}<div class="card"><div class="irows">${rowsHTML(s, idx)}</div>${s.note && !s.memo ? `<p class="note">${esc(s.note)}</p>` : ''}</div>
+        <div class="lact"><button class="btn pri" data-a="ok">Got it</button></div>`;
+      if (s.type === 'list') idx.forEach(i => { seen(`${s.id}:${i}`); if (s.items[i].sub) seen(`${s.id}:${i}s`); });
+      else if (s.type === 'table') idx.forEach(ri => s.rows[ri].cells.forEach((c, ci) => { if (c) seen(`${s.id}:${ri}.${ci}`); }));
+      else idx.forEach(i => seen(`${s.id}:${i}`));
+      host.onclick = e => { if (e.target.closest('[data-a="ok"]')) done({ intro: true }); };
+      L.key = e => { if (e.key === 'Enter') { e.preventDefault(); done({ intro: true }); } };
+      if (fine) $('[data-a="ok"]', host).focus({ preventScroll: true });
+    },
+
+    order(ex, host, done) {
+      const items = ex.items, pool = mix(items.map((it, i) => i));
+      let pos = 0, miss = 0;
+      host.innerHTML = head(ex, esc(ex.title)) + `<ol class="slots">${items.map((it, i) => `<li${i ? '' : ' class="on"'}><span class="num">${esc(it.label)}</span><span class="sv"></span></li>`).join('')}</ol>
+        <div class="pool">${pool.map(i => `<button class="chip" data-i="${i}">${esc(items[i].text)}</button>`).join('')}</div>`;
+      const slots = host.querySelectorAll('.slots li');
+      host.onclick = e => {
+        const c = e.target.closest('.chip'); if (!c || c.classList.contains('used') || pos >= items.length) return;
+        if (items[+c.dataset.i].text === items[pos].text) {
+          c.classList.add('used'); slots[pos].classList.remove('on'); slots[pos].classList.add('ok'); $('.sv', slots[pos]).textContent = items[pos].text;
+          pos++;
+          if (pos < items.length) slots[pos].classList.add('on');
+          else done({ ok: miss <= 1, msg: miss ? `${miss} wrong tap${miss > 1 ? 's' : ''}. The order is above.` : 'All in order.' });
+        } else { miss++; c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+      };
+    },
+
+    build(ex, host, done) {
+      const s = ex.sec, line = s.lines[ex.li], toks = line.toks, pool = mix(toks.map((_, i) => i).filter(i => toks[i].k.length));
+      let pos = 0, miss = 0;
+      const wn = t => norm(t.w).replace(/ /g, '');
+      const skip = () => { while (pos < toks.length && !toks[pos].k.length) pos++; };  // blanks like "___," place themselves
+      host.innerHTML = head(ex, 'Build the line') + (ex.li ? `<p class="ctx">${esc(s.lines[ex.li - 1].text)}</p>` : '') +
+        `<p class="built" aria-live="polite"></p><div class="pool">${pool.map(i => `<button class="chip" data-i="${i}">${esc(toks[i].w)}</button>`).join('')}</div>`;
+      const built = $('.built', host);
+      const paint = () => { built.innerHTML = toks.map((t, i) => i < pos ? esc(t.w) : '<span class="gap"></span>').join(' '); };
+      skip(); paint();
+      host.onclick = e => {
+        const c = e.target.closest('.chip'); if (!c || c.classList.contains('used') || pos >= toks.length) return;
+        if (wn(toks[+c.dataset.i]) === wn(toks[pos])) {
+          c.classList.add('used'); pos++; skip(); paint();
+          if (pos === toks.length) done({ ok: miss <= 1, msg: `<b>${esc(line.text)}</b>${miss ? `<br>${miss} wrong tap${miss > 1 ? 's' : ''}.` : ''}` });
+        } else { miss++; c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+      };
+    },
+
+    sort(ex, host, done) {
+      const s = ex.sec, order = shuffle(s.items.map((_, i) => i)), names = s.groups.map(g => g[1]);
+      let k = 0, miss = 0;
+      const draw = () => {
+        const i = order[k];
+        host.innerHTML = head(ex, `${esc(names.join(', ').replace(/, ([^,]*)$/, ' or $1'))}?`) +
+          `<div class="sortcard"><small>${k + 1} of ${order.length}</small>${esc(s.items[i].text)}</div><div class="buckets">${names.map(n => `<button class="btn" data-g="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+      };
+      draw();
+      let busy = false;
+      host.onclick = e => {
+        const b = e.target.closest('[data-g]'); if (!b || busy) return;
+        const want = groupOf(s, order[k]);
+        if (b.dataset.g === want) b.classList.add('right'); else { miss++; b.classList.add('wrong'); host.querySelector(`[data-g="${want}"]`).classList.add('right'); }
+        busy = true;
+        setTimeout(() => {
+          busy = false; k++;
+          if (k < order.length) draw();
+          else done({ ok: miss === 0, msg: miss ? `${miss} in the wrong group. ${names.map(n => `<br><b>${esc(n)}:</b> ${s.items.filter((_, i) => groupOf(s, i) === n).map(it => esc(it.text)).join(', ')}`).join('')}` : 'Every one in the right group.' });
+        }, b.dataset.g === want ? 380 : 1100);
+      };
+    },
+
+    ask(ex, host, done) {
+      let hinted = !!ex.show, fin = false;
+      let li = -1;
+      const memo = ex.memoIdx !== undefined ? memoHTML(ex.sec, [ex.memoIdx])
+        : ex.acroIdx !== undefined ? `<p class="acro">${[...ex.sec.tag].map(c => /[A-Z]/.test(c) && ++li === ex.acroIdx ? `<b class="on">${c}</b>` : esc(c)).join('')}</p>` : '';
+      host.innerHTML = head(ex, esc(ex.q), true) + (ex.ctx ? `<p class="ctx">${ex.ctx}</p>` : '') + memo +
+        `<p class="hint"${hinted ? '' : ' hidden'}>${esc(ex.hint)}</p>
+        <input class="ain" id="ain" aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        <div class="lact"><button class="btn ghost" data-a="hint"${hinted ? ' hidden' : ''}>Hint</button><button class="btn ghost" data-a="skip">I don’t know</button><button class="btn pri" data-a="check">Check</button></div>`;
+      const inp = $('#ain', host), hintEl = $('.hint', host);
+      const test = v => ex.name ? matchName(v, ex.answer, ex.others) : (m => m ? { s: m } : null)(matchItem(v, ex.accepts, ex.others));
+      const finish = (ok, msg) => { if (fin) return; fin = true; inp.readOnly = true; inp.blur(); done({ ok, msg, keys: [[ex.key, ok ? (hinted ? 0.5 : 1) : 0]] }); };
+      const check = () => {
+        const v = inp.value; if (!v.trim()) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); return; }
+        const m = test(v);
+        if (m) finish(true, `<b>${esc(ex.answer)}</b>`);
+        else finish(false, `Answer: <b>${esc(ex.answer)}</b>`);
+      };
+      inp.addEventListener('input', () => { const m = test(inp.value); if (m && m.s === 'ok' && !ex.name) finish(true, `<b>${esc(ex.answer)}</b>`); });
+      host.onclick = e => {
+        const b = e.target.closest('[data-a]'); if (!b) return;
+        if (b.dataset.a === 'hint') { hinted = true; hintEl.hidden = false; b.hidden = true; inp.focus(); }
+        else if (b.dataset.a === 'skip') finish(false, `Answer: <b>${esc(ex.answer)}</b>`);
+        else check();
+      };
+      L.key = e => { if (e.key === 'Enter' && document.activeElement === inp) { e.preventDefault(); check(); } };
+      inp.focus({ preventScroll: true });
+    },
+
+    // Name every item in any order; each one you get drops into the next empty slot.
+    recall(ex, host, done) {
+      const s = ex.sec, idx = ex.idx, n = idx.length, state = new Map();
+      let hinted = !!ex.show, miss = 0, fin = false;
+      const others = i => s.items.filter((_, j) => j !== i).map(x => x.accepts);
+      host.innerHTML = head(ex, esc(ex.title)) + `<p class="say mono" id="rcount"></p><ol class="rlist">${idx.map((_, k) => `<li><span class="num">${k + 1}</span><span class="sv"></span></li>`).join('')}</ol>
+        <input class="ain" id="ain" aria-label="Type one" placeholder="Type one, any order" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+        <p class="say" aria-live="polite" id="rsay"></p><p class="hint" id="rleft"${hinted ? '' : ' hidden'}></p>
+        <div class="lact"><button class="btn ghost" data-a="hint"${hinted ? ' hidden' : ''}>Hint</button><button class="btn ghost" data-a="show">Show the rest</button><button class="btn pri" data-a="enter">Enter</button></div>`;
+      const lis = host.querySelectorAll('.rlist li'), inp = $('#ain', host), say = $('#rsay', host), left = $('#rleft', host);
+      const rest = () => idx.filter(i => !state.has(i));
+      const paint = () => { const r = rest(); $('#rcount', host).textContent = r.length ? `${r.length} to go` : `All ${n}`; left.textContent = r.length ? 'Still missing: ' + r.map(i => shape(s, s.items[i].text)).join('  ·  ') : ''; };
+      const place = (i, st) => { const li = lis[state.size]; state.set(i, st); li.classList.add(st === 'bad' ? 'bad' : st === 'help' && !ex.show ? 'close' : 'ok'); $('.sv', li).textContent = s.items[i].text; };
+      const finish = () => {
+        fin = true; inp.blur(); paint();
+        const shown = idx.filter(i => state.get(i) === 'bad');
+        done({ ok: !shown.length, msg: shown.length ? `You had to see: <b>${shown.map(i => esc(s.items[i].text)).join(', ')}</b>.` : `All ${n}${miss ? `, ${miss} wrong guess${miss > 1 ? 'es' : ''}` : ''}.`,
+          keys: idx.map(i => [`${s.id}:${i}`, state.get(i) === 'bad' ? 0 : state.get(i) === 'help' ? 0.5 : 1]) });
+      };
+      const got = i => { place(i, hinted ? 'help' : 'ok'); inp.value = ''; say.textContent = ''; paint(); if (!rest().length) finish(); };
+      const shake = () => { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); };
+      const enter = () => {
+        if (fin) return;
+        const v = inp.value; if (!v.trim()) { shake(); return; }
+        const i = rest().find(k => matchItem(v, s.items[k].accepts, others(k)));
+        if (i !== undefined) { got(i); return; }
+        shake();
+        const j = s.items.findIndex((it, k) => matchItem(v, it.accepts, others(k)));
+        if (j > -1 && state.has(j)) say.textContent = 'You already have that one.';
+        else { miss++; say.textContent = j > -1 && s.groups ? `That one is ${groupOf(s, j)}, not ${groupOf(s, idx[0])}.` : 'Not on this list.'; }
+      };
+      inp.addEventListener('input', () => { if (fin) return; const i = rest().find(k => matchItem(inp.value, s.items[k].accepts, others(k)) === 'ok'); if (i !== undefined) got(i); });
+      host.onclick = e => {
+        const b = e.target.closest('[data-a]'); if (!b || fin) return;
+        if (b.dataset.a === 'hint') { hinted = true; left.hidden = false; b.hidden = true; inp.focus(); }
+        else if (b.dataset.a === 'show') { rest().forEach(i => place(i, 'bad')); finish(); }
+        else enter();
+      };
+      L.key = e => { if (e.key === 'Enter' && document.activeElement === inp) { e.preventDefault(); enter(); } };
+      paint(); inp.focus({ preventScroll: true });
+    },
+
+    recite(ex, host, done) {
+      const rows = ex.rows; let i = 0, rowMiss = 0, rowHint = false, fin = false;
+      const res = rows.map(() => null);
+      host.innerHTML = head(ex, esc(ex.title)) + `<ol class="rlist">${rows.map((r, k) => `<li${k ? '' : ' class="cur"'}><span class="num">${esc(r.label)}</span><span class="sv"></span></li>`).join('')}</ol>
+        <div class="rin"><span class="num mono" id="rnum">${esc(rows[0].label)}</span><input class="ain" id="ain" aria-label="Next item" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></div>
+        <p class="say" aria-live="polite"></p>
+        <div class="lact"><button class="btn ghost" data-a="hint">Hint</button><button class="btn ghost" data-a="show">Show it</button><button class="btn pri" data-a="enter">Enter</button></div>`;
+      const lis = host.querySelectorAll('.rlist li'), inp = $('#ain', host), say = $('.say', host);
+      const setRow = () => { inp.value = ''; rowMiss = 0; rowHint = !!rows[i].shown; inp.placeholder = rowHint ? rows[i].hint : ''; $('#rnum', host).textContent = rows[i].label; lis.forEach((li, k) => li.classList.toggle('cur', k === i)); };
+      const help = rows.map(() => false), shown = rows.some(r => r.shown);
+      const accept = st => {
+        res[i] = st; help[i] = rowHint; lis[i].classList.remove('cur'); lis[i].classList.add(st); $('.sv', lis[i]).textContent = rows[i].text;
+        i++;
+        if (i < rows.length) { setRow(); say.textContent = ''; return; }
+        fin = true; inp.blur();
+        const bad = res.filter(x => x === 'bad').length, good = res.filter(x => x === 'ok').length;
+        const val = k => res[k] === 'bad' ? 0 : res[k] === 'close' || help[k] ? 0.5 : 1;
+        const keys = ex.key ? [[ex.key, bad ? 0 : rows.every((_, k) => val(k) === 1) ? 1 : 0.5]] : rows.map((r, k) => [r.key, val(k)]);
+        done({ ok: bad === 0, msg: bad ? `${bad} you had to see. Read the list above once more.` : `${good === rows.length ? 'All' : good + ' of ' + rows.length} ${shown ? 'right first time' : 'from memory'}.`, keys });
+      };
+      // Amber only for a miss, or a hint the level did not already give.
+      const mark = () => rowMiss || (rowHint && !rows[i].shown) ? 'close' : 'ok';
+      const shake = () => { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); };
+      const enter = () => {
+        if (fin) return;
+        const v = inp.value; if (!v.trim()) { shake(); return; }
+        const m = matchItem(v, rows[i].accepts, rows.filter((_, k) => k !== i).map(r => r.accepts));
+        if (m) { accept(mark()); return; }
+        const j = rows.findIndex((r, k) => k > i && matchItem(v, r.accepts));
+        rowMiss++; shake();
+        say.textContent = j > -1 ? `That one is #${rows[j].label}. What is #${rows[i].label}?` : rowMiss >= 2 ? '' : 'Not that one. Try again.';
+        if (rowMiss >= 2 && j < 0) { say.textContent = ''; accept('bad'); }
+      };
+      inp.addEventListener('input', () => { if (!fin && matchItem(inp.value, rows[i].accepts) === 'ok') accept(mark()); });
+      host.onclick = e => {
+        const b = e.target.closest('[data-a]'); if (!b || fin) return;
+        if (b.dataset.a === 'hint') { rowHint = true; inp.placeholder = rows[i].hint; inp.focus(); }
+        else if (b.dataset.a === 'show') accept('bad');
+        else enter();
+      };
+      L.key = e => { if (e.key === 'Enter' && document.activeElement === inp) { e.preventDefault(); enter(); } };
+      setRow(); inp.focus({ preventScroll: true });
+    },
+
+    letters(ex, host, done) {
+      const s = ex.sec, slots = [];
+      // fade per line: 'half' shows every other word faintly, 'none' shows only the blanks.
+      const mode = j => ex.fade ? ex.fade[j] : 'none';
+      const html = ex.lis.map((li, j) => { let w = 0; return `<p>${s.lines[li].toks.map(t => {
+        if (!t.k.length) return `<span class="wd free">${esc(t.w)}</span>`;
+        const show = mode(j) === 'half' && w++ % 2 === 0;
+        slots.push({ li, t }); return `<span class="wd${show ? ' ghost' : ''}" data-s="${slots.length - 1}">${esc(t.w)}</span>`;
+      }).join(' ')}</p>`; }).join('');
+      host.innerHTML = head(ex, esc(ex.title)) + (ex.ctx ? `<p class="ctx">${esc(ex.ctx)}</p>` : '') + `<div class="ltext">${html}</div>
+        <div class="kbd" aria-hidden="true">${(slots.some(x => /\d/.test(x.t.k[0])) ? ['1234567890'] : []).concat(['qwertyuiop', 'asdfghjkl', 'zxcvbnm']).map(r => `<div>${[...r].map(c => `<button data-k="${c}" tabindex="-1">${c}</button>`).join('')}</div>`).join('')}</div>
+        <div class="lact"><button class="btn ghost" data-a="skip">Show this word</button></div>`;
+      const els = host.querySelectorAll('[data-s]'); let i = 0, tries = 0, fin = false;
+      const stat = slots.map(() => 'ok');
+      const mark = () => { els.forEach((e, k) => e.classList.toggle('cur', k === i)); if (els[i]) els[i].scrollIntoView({ block: 'nearest' }); };
+      const next = st => {
+        stat[i] = st; els[i].classList.remove('cur', 'ghost', 'flash'); els[i].classList.add(st);
+        i++; tries = 0;
+        if (i < slots.length) { mark(); return; }
+        fin = true;
+        const bad = stat.filter(x => x === 'bad').length, slip = stat.filter(x => x === 'slip').length, first = stat.filter(x => x === 'ok').length;
+        const keys = ex.lis.map((li, j) => { const st = stat.filter((_, k) => slots[k].li === li); return [`${s.id}:${li}`, st.includes('bad') ? 0 : st.includes('slip') || mode(j) !== 'none' ? 0.5 : 1]; });
+        const ok = bad === 0 && slip <= Math.max(1, Math.round(slots.length * 0.1));
+        done({ ok, msg: `${first} of ${slots.length} words right first time${bad ? `, ${bad} shown` : ''}.`, keys });
+      };
+      const press = c => {
+        if (fin || !slots[i]) return;
+        if (slots[i].t.k.includes(c)) { next(tries ? 'slip' : 'ok'); return; }
+        tries++; els[i].classList.remove('flash'); void els[i].offsetWidth; els[i].classList.add('flash');
+        if (tries >= 2) next('bad');
+      };
+      host.onclick = e => { const k = e.target.closest('[data-k]'); if (k) { press(k.dataset.k); return; } if (e.target.closest('[data-a="skip"]') && !fin) next('bad'); };
+      L.key = e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (/^[a-z0-9]$/i.test(e.key)) { e.preventDefault(); press(e.key.toLowerCase()); } };
+      mark();
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+  };
+
+  /* ---------- views ---------- */
+  function setTab(v) {
+    const tab = v === 'skill' ? 'path' : v;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.go === tab ? 'page' : 'false'));
+    const n = SECTIONS.filter(usable).reduce((a, s) => a + dueOf(s), 0);
+    $('#due-badge').textContent = n ? String(n) : '';
+  }
+  function go(v, arg) {
+    L = null;
+    document.body.classList.remove('lesson-on');
+    setTab(v);
+    if (v === 'skill' && BY[arg]) viewSkill(BY[arg]);
+    else if (v === 'review') viewReview();
+    else if (v === 'sheet') viewSheet();
+    else viewPath();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go, g.dataset.arg); return; }
+    const s = e.target.closest('[data-skill]'); if (s) go('skill', s.dataset.skill);
+  });
+  const nextUp = () => SECTIONS.find(s => usable(s) && lvOf(s) < levelsOf(s));
+
+  function viewPath() {
+    const up = nextUp(), due = SECTIONS.filter(usable).reduce((a, s) => a + dueOf(s), 0);
+    const all = SECTIONS.filter(usable).flatMap(s => s.keys), memAll = all.length ? Math.round(all.filter(remembered).length / all.length * 100) : 0, tr = trouble();
+    // The lesson left most recently, if any: [slot, saved lesson].
+    const res = Object.keys(P.open).filter(k => openOf(k) && (BY[k] ? usable(BY[k]) : k === 'review' || k === 'drill')).map(k => [k, P.open[k]]).sort((a, b) => b[1].at - a[1].at)[0];
+    const resName = res && (BY[res[0]] ? `${BY[res[0]].title} · ${levelTitle(BY[res[0]], res[1].lv)}` : res[0] === 'drill' ? 'Trouble drill' : 'Review');
+    const same = res && up && res[0] === up.id && res[1].lv === lvOf(up) + 1;
+    app.innerHTML = `<section class="phead"><div><p class="eyebrow">Ranger School · the core knowledge</p><h1>Learn it a few pieces at a time</h1>
+      <p class="sub">Short levels per skill: learn, practice, master. Long passages go one part and one line at a time. Spelling never counts.</p></div>
+      <div class="stats"><div><b class="mono">${streak()}</b><span>day streak</span></div><div><b class="mono">${P.xp || 0}</b><span>XP</span></div><div><b class="mono">${memAll}%</b><span>remembered now</span></div></div></section>
+      <div class="cta">${res ? `<button class="btn gold" id="go-res">Resume: ${esc(resName)} · ${openTxt(res[1])}</button>` : ''}${up && !same ? `<button class="btn${res ? '' : ' gold'}" id="go-next">Continue: ${esc(up.title)} · ${esc(levelTitle(up, lvOf(up) + 1))}</button>` : ''}${due ? `<button class="btn" data-go="review">Review · ${due} due</button>` : ''}${tr.length >= 3 ? `<button class="btn" id="go-trouble">Trouble spots · ${tr.length}</button>` : ''}</div>
+      <div class="weeks">${WEEKS.map(([w, wname]) => `<section class="week"><h3>${esc(wname)}</h3><ol class="path">${SECTIONS.filter(s => s.week === w).map(s => {
+        // The ring shows how much is remembered right now, so it shrinks as items come due.
+        const lv = lvOf(s), d = dueOf(s), ready = usable(s), max = levelsOf(s), done = lv >= max, mem = memOf(s), fresh = done && mem >= 0.9, o = openOf(s.id);
+        const state = !ready ? 'Add the words to start' : done ? (fresh ? 'Mastered' : 'Mastered, fading') : lv ? `Next: ${levelNames(s)[lv][0]}` : `${countLabel(s)} · new`;
+        return `<li><button class="node${up === s ? ' next' : ''}" data-skill="${s.id}"><span class="ring${fresh ? ' full' : ''}" style="--p:${mem.toFixed(3)}"><span class="core">${!ready ? '+' : done ? '✓' : lv + 1}</span></span>
+          <span class="nt"><b>${esc(s.title)}</b><small>${state}${o && ready ? ` · paused at ${openTxt(o)}` : ''}${lv && ready ? ` · ${Math.round(mem * 100)}% remembered` : ''}${d && ready ? ` · <span class="due">${d} due</span>` : ''}</small></span></button></li>`;
+      }).join('')}</ol></section>`).join('')}</div>
+      <footer class="foot"><span>Progress is saved in this browser only.</span><button class="link" id="reset">Reset progress</button>${/\/ranger\/(index\.html)?$/.test(location.pathname) ? '<a class="link" href="../">All Bravo study tools</a>' : ''}</footer>`;
+    const n = $('#go-next'); if (n) n.onclick = () => startLesson(up, lvOf(up) + 1);
+    const gr = $('#go-res'); if (gr) gr.onclick = () => BY[res[0]] ? startLesson(BY[res[0]], res[1].lv) : startLesson(null, 0, res[0] === 'drill' ? [] : undefined);
+    const gt = $('#go-trouble'); if (gt) gt.onclick = () => startLesson(null, 0, tr);
+    const r = $('#reset');
+    r.onclick = () => {
+      if (r.dataset.arm) { P = { items: {}, lv: {}, xp: 0, days: [], custom: P.custom, open: {} }; save(); go('path'); return; }
+      r.dataset.arm = '1'; r.textContent = 'Tap again to erase your progress (pasted texts stay)';
+      setTimeout(() => { if (r.isConnected) { delete r.dataset.arm; r.textContent = 'Reset progress'; } }, 4000);
+    };
+  }
+
+  function viewSkill(sec) {
+    const lv = lvOf(sec), ready = usable(sec), o = openOf(sec.id);
+    const custom = sec.type === 'custom' ? `<div class="custom"><label for="cust-${sec.id}">${ready ? 'The words' : 'Add the words'}</label>
+      <textarea id="cust-${sec.id}" rows="${ready ? 6 : 8}" placeholder="${esc(sec.ask)}">${esc(P.custom[sec.id] || '')}</textarea>
+      <small>${esc(sec.ask)} It stays in this browser.</small><div class="row2"><button class="btn pri" id="cust-save">Save the words</button></div></div>` : '';
+    app.innerHTML = `<div class="skill"><div><button class="btn ghost" data-go="path">‹ Path</button></div>
+      <div><p class="eyebrow">${esc(groupName(sec))}${ready ? ' · ' + countLabel(sec) : ''}</p><h1>${esc(sec.title)}</h1>${sec.tag ? `<p class="hint">${esc(sec.tag)}</p>` : ''}</div>
+      ${memoHTML(sec)}
+      ${ready ? `<div class="levels${multi(sec) ? ' parts' : ''}">${levelNames(sec).map(([n, d], k) => `<button class="lvl${k < lv ? ' done' : k === lv ? ' next' : ''}" data-lv="${k + 1}"><span class="ln">${multi(sec) ? (k < lv ? '✓' : k + 1) : `LEVEL ${k + 1}${k < lv ? ' · DONE' : ''}`}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+      <div class="row2">${o ? `<button class="btn gold" data-lv="${o.lv}">Resume ${esc(levelTitle(sec, o.lv))} · ${openTxt(o)}</button>` : `<button class="btn gold" data-lv="${Math.min(lv + 1, levelsOf(sec))}">${lv >= levelsOf(sec) ? `Run ${levelNames(sec)[levelsOf(sec) - 1][0]} again` : `Start ${multi(sec) ? levelNames(sec)[lv][0] : `level ${lv + 1}: ${LEVELS[lv][0]}`}`}</button>`}</div>
+      ${tipsHTML(sec)}
+      <div class="card"><header class="chead"><h2>The content</h2><span class="cnt">${countLabel(sec)}</span></header><div class="irows">${rowsHTML(sec)}</div>${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}</div>` : ''}
+      ${custom}</div>`;
+    app.querySelectorAll('[data-lv]').forEach(b => { b.onclick = () => startLesson(sec, +b.dataset.lv); });
+    const cs = $('#cust-save');
+    if (cs) cs.onclick = () => { const v = $(`#cust-${sec.id}`).value.trim(); if (v) P.custom[sec.id] = v; else delete P.custom[sec.id]; prep(sec); save(); viewSkill(sec); setTab('skill'); };
+  }
+
+  function viewReview() {
+    const live = SECTIONS.filter(usable), due = live.reduce((a, s) => a + dueOf(s), 0), seenN = Object.keys(P.items).filter(k => exForKey(k)).length;
+    const tr = trouble(), orv = openOf('review'), odr = openOf('drill');
+    const name = k => { const [id, rest] = k.split(':'), s = BY[id];
+      if (s.type === 'table') { const [r, c] = rest.split('.').map(Number); return [s.title, `${s.rows[r].cue}: ${s.rows[r].cells[c]}`]; }
+      if (isText(s)) return [s.title, s.lines[parseInt(rest, 10)].text];
+      if (s.type === 'facts') { const f = s.items[parseInt(rest, 10)]; return [s.title, `${f.q} ${f.text}`]; }
+      const it = s.items[parseInt(rest, 10)]; return [s.title, rest.endsWith('s') ? `${it.text}: ${it.sub.map(x => x.text).join(', ')}` : `${ordered(s) ? label(s, parseInt(rest, 10)) + '. ' : ''}${it.text}`]; };
+    app.innerHTML = `<div class="skill"><div><p class="eyebrow">Spaced review</p><h1>${due ? `${due} due now` : 'Review'}</h1>
+      <p class="sub">Everything you have started comes back here on a schedule: missed items right away, then after 10 minutes, an hour, 5 hours, a day and 3 days as you keep getting them right.</p></div>
+      ${seenN ? `<div class="row2"><button class="btn gold" id="rv">${orv ? `Resume review · ${openTxt(orv)}` : `Start review · ${Math.min(12, Math.max(due, Math.min(8, seenN)))} questions`}</button></div>` : `<p class="ctx">Nothing to review yet. Finish a Learn level on the path first.</p><div class="row2"><button class="btn gold" data-go="path">Go to the path</button></div>`}
+      ${tr.length ? `<div class="card"><header class="chead"><h2>Trouble spots</h2><span class="cnt">most missed first</span></header><ul class="weak" style="border:0;max-width:none">${tr.map(k => { const [t, x] = name(k); return `<li><small>${esc(t)} · missed ${P.items[k].m}×</small>${esc(x)}</li>`; }).join('')}</ul>
+        <div class="row2" style="padding:0 12px 12px"><button class="btn gold" id="drill">${odr ? `Resume drill · ${openTxt(odr)}` : `Drill these ${tr.length}`}</button></div></div>` : ''}</div>`;
+    const b = $('#rv'); if (b) b.onclick = () => startLesson(null, 0);
+    const dr = $('#drill'); if (dr) dr.onclick = () => startLesson(null, 0, tr);
+  }
+
+  function viewSheet() {
+    app.innerHTML = `<section class="phead" style="grid-template-columns:1fr"><div><p class="eyebrow">Ranger School</p><h1>Everything on one page</h1><p class="sub">Read it through, then learn it on the path. Memory sentences and first letters are marked.</p></div></section>
+      <div class="sheetgrid">${WEEKS.map(([w, wname]) => `<h3 class="wk">${esc(wname)}</h3>` + SECTIONS.filter(s => s.week === w).map(s => `<article class="card"><header class="chead"><h2>${esc(s.title)}</h2>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}<span class="cnt">${usable(s) ? countLabel(s) : 'not added'}</span></header>
+        ${s.memo ? `<div style="padding:10px 12px 0">${memoHTML(s)}</div>` : ''}<div class="irows">${usable(s) ? rowsHTML(s) : `<p class="ptext" style="color:var(--muted);font-size:15px">${esc(s.ask)} <button class="link" data-skill="${s.id}">Add it</button></p>`}</div>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</article>`).join('')).join('')}</div>`;
+  }
+
+  go('path');
+})();
+</script>
+
+</html>

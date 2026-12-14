@@ -11,6 +11,7 @@ They run in any phone or computer browser. There is no sign-in, no server, and n
 | Weapons 3D | `/weapons/` | M249 / M240B maintenance: take apart and put back |
 | Weapons drills | `/weapons/drills/` | Clearing, functions check, load / malfunction / unload |
 | American Military History | `/amh/` | The AMH course: topic cards, timeline, spaced review, exam-format drills and a 75-minute mock test; every item cites its slide |
+| Ranger Recall | `/ranger/` | Ranger School basics: Ranger and Soldier's Creeds, General Orders, Rogers' Standing Orders, TLP, OPORD, Army Values, phonetic alphabet, ranks, Ranger history (from the Ranger Handbook TC 3-21.76 and army.mil) |
 | Call for Fire | `/cff/` | The sim center grid mission: orient on the map, the 3-line call, MTO, adjust, FFE, end of mission (math video in `/cff/math/`) |
 
 ## How it is built
@@ -29,6 +30,7 @@ They run in any phone or computer browser. There is no sign-in, no server, and n
 - The class score sheets and the cadre knowledge sheet win over field manuals. When a new class gets a different sheet,
   change the tool to match the sheet.
 - Phase Up Recall: all content is the `SECTIONS` array near the top of `phaseup/index.html`. Spelling never counts.
+- Ranger Recall: same engine; all content is the `SECTIONS` array near the top of `ranger/index.html`. Keep skill ids and item order, or saved progress breaks.
 - Radio and weapons trainers: Guided mode coaches and blocks wrong presses; Exam grades like the lane, with the sheet's time limit.
 - Call for Fire: follows the class worksheet "Call For Fire Grid Mission" (G-M 6.3° W = 112 mils, subtract). Every world is made up from a seed; no real map is used.
 
