@@ -236,6 +236,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .wd.slip { color: var(--warn); border-bottom-color: transparent; opacity: 1; }
 .wd.bad { color: var(--bad); border-bottom-color: transparent; font-weight: 700; opacity: 1; }
 .wd.flash { background: var(--bad-bg); border-bottom-color: var(--bad); }
+.lhint { margin: -4px 0 12px; color: var(--muted); font-size: 15px; }
 .kbd { display: none; gap: 6px; user-select: none; -webkit-user-select: none; }
 .kbd div { display: flex; gap: 5px; justify-content: center; }
 .kbd button { flex: 1; max-width: 44px; min-height: 48px; border: 1.5px solid var(--rule); background: var(--surface); box-shadow: 0 2px 0 var(--rule); font: 600 18px/1 var(--f-body); text-transform: uppercase; cursor: pointer; padding: 0; }
@@ -711,7 +712,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   const listRows = (sec, idx, show) => idx.map(i => ({ key: `${sec.id}:${i}`, text: sec.items[i].text, accepts: sec.items[i].accepts, label: label(sec, i), hint: show ? hintFor(sec, i) : initials(sec.items[i].text), shown: show }));
   const subEx = (sec, i, show) => ({ t: 'recite', sec, key: `${sec.id}:${i}s`, title: `Under “${sec.items[i].text}”`,
     rows: sec.items[i].sub.map((s, j) => ({ text: s.text, accepts: s.accepts, label: String(j + 1), hint: initials(s.text), shown: show })) });
-  const orderList = (sec, idx) => ({ t: 'order', sec, title: idx.length === sec.items.length ? 'Tap them in order' : `Tap ${label(sec, idx[0])}–${label(sec, idx[idx.length - 1])} in order`, items: idx.map(i => ({ text: sec.items[i].text, label: label(sec, i) })) });
+  const orderList = (sec, idx) => ({ t: 'order', sec, title: idx.length === sec.items.length ? 'Tap them in order' : `Tap ${label(sec, idx[0])} to ${label(sec, idx[idx.length - 1])} in order`, items: idx.map(i => ({ text: sec.items[i].text, label: label(sec, i) })) });
+  const orderLists = (sec, idx) => chunks(idx, Math.ceil(idx.length / Math.ceil(idx.length / 6))).map(c => orderList(sec, c));
   const orderPos = (sec, idx) => ({ t: 'order', sec, title: 'Put the chain in order, top to bottom', items: idx.map(ri => ({ text: sec.rows[ri].cue, label: String(ri + 1) })) });
 
   // Cues for one item that do not depend on its position: memory sentence word, group + first letter, acronym letter, word shape.
@@ -752,14 +754,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
       chunks(all, n <= 4 ? n : n <= 6 ? 3 : 4).forEach(c => {
         out.push({ t: 'intro', sec, idx: c });
         learned = learned.concat(c);
-        if (learned.length > 1) out.push(orderList(sec, learned));
+        if (learned.length > 1) out.push(orderList(sec, learned.slice(-6)));
         c.forEach(i => out.push(askItem(sec, i, 'next', true)));
       });
       if (sec.groups) out.push({ t: 'sort', sec });
       subs.forEach(i => out.push(subEx(sec, i, true)));
       out.push({ t: 'recite', sec, title: 'Now the whole list', rows: listRows(sec, all, true) });
     } else if (lv === 2) {
-      out.push(orderList(sec, all));
+      out.push(...orderLists(sec, all));
       shuffle(all).forEach((i, k) => out.push(askItem(sec, i, k % 3 === 0 ? 'memo' : k % 3 === 1 ? 'next' : 'num', false)));
       if (sec.labels) shuffle(all).slice(0, 3).forEach(i => out.push(askItem(sec, i, 'rev')));
       if (sec.groups) out.push({ t: 'sort', sec });
@@ -818,10 +820,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
     return out;
   }
   // History facts: learn three at a time and answer each with the hint showing, then answer them all cold;
-  // a timeline, if the skill has one, is put in order six dates at a time.
+  // a timeline, if the skill has one, is put in order four dates at a time.
   const askFact = (sec, i, show) => { const it = sec.items[i];
     return { t: 'ask', sec, key: `${sec.id}:${i}`, q: it.q, accepts: it.accepts, others: sec.items.filter((_, j) => j !== i).map(x => x.accepts), answer: it.text, hint: initials(it.text), show }; };
-  const timeline = sec => sec.timeline ? chunks(sec.timeline, 6).map(c => ({ t: 'order', sec, title: 'Put them in time order', items: c.map(([y, e]) => ({ text: e, label: y })) })) : [];
+  const timeline = sec => sec.timeline ? chunks(sec.timeline, 4).map(c => ({ t: 'order', sec, title: 'Put them in time order', items: c.map(([y, e]) => ({ text: e, label: y })) })) : [];
   function genFacts(sec, lv) {
     const all = sec.items.map((_, i) => i), out = [];
     if (lv === 1) chunks(all, 3).forEach(c => { out.push({ t: 'intro', sec, idx: c }); c.forEach(i => out.push(askFact(sec, i, true))); });
@@ -959,7 +961,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
     : ex.t === 'recall' ? ex.idx.map(i => ex.sec.items[i].text).join(', ')
     : ex.sec.groups.map(g => `${g[1]}: ${ex.sec.items.filter((_, i) => groupOf(ex.sec, i) === g[1]).map(it => it.text).join(', ')}`).join(' · '));
   document.addEventListener('keydown', e => { if (L && L.key) L.key(e); });
-  window.PUR = { get L() { return L; }, BY, matchItem, matchName, levels: id => levelsOf(BY[id]) };
+  window.PUR = { get L() { return L; }, BY, matchItem, matchName, levels: id => levelsOf(BY[id]), gen: (id, lv) => gen(BY[id], lv) };
 
   const head = (ex, q, plain) => `<p class="eyebrow">${esc(ex.sec.title)}</p><h2 class="lq${plain ? ' plain' : ''}">${q}</h2>`;
   const RENDER = {
@@ -967,11 +969,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
       const s = ex.sec, idx = ex.idx, whole = s.type === 'list' ? idx.length === s.items.length : false;
       const title = isText(s) ? (idx.length === 1 ? 'New line: read it out loud' : 'Read it out loud') : s.type === 'table' ? `Meet the chain: ${esc(s.rows[idx[0]].cue)} to ${esc(s.rows[idx[idx.length - 1]].cue)}`
         : !ordered(s) && s.groups ? `Learn: ${groupOf(s, idx[0])} (${idx.length})`
-        : whole ? `Learn all ${idx.length}` : ordered(s) ? `Learn ${label(s, idx[0])}–${label(s, idx[idx.length - 1])}` : `Learn ${idx.length} of ${s.items.length}`;
+        : whole ? `Learn all ${idx.length}` : ordered(s) ? `Learn ${label(s, idx[0])} to ${label(s, idx[idx.length - 1])}` : `Learn ${idx.length} of ${s.items.length}`;
       const hook = idx[0] === 0 ? tipsHTML(s) : '';
       const acro = !s.memo && s.type === 'list' && !s.tag ? `<p class="hint">First letters: ${idx.map(i => s.items[i].text[0]).join(' · ')}</p>` : s.tag ? `<p class="hint">${esc(s.tag)}</p>` : '';
-      host.innerHTML = `<p class="eyebrow">New · ${esc(s.title)}</p><h2 class="lq">${title}</h2>${memoHTML(s, idx)}${acro}${hook}
-        ${ex.ctx ? `<p class="ctx">After: ${esc(ex.ctx)}</p>` : ''}<div class="card"><div class="irows">${rowsHTML(s, idx)}</div>${s.note && !s.memo ? `<p class="note">${esc(s.note)}</p>` : ''}</div>
+      host.innerHTML = `<p class="eyebrow">New · ${esc(s.title)}</p><h2 class="lq">${title}</h2>${memoHTML(s, idx)}${acro}
+        ${ex.ctx ? `<p class="ctx">After: ${esc(ex.ctx)}</p>` : ''}<div class="card"><div class="irows">${rowsHTML(s, idx)}</div>${s.note && !s.memo && idx[0] === 0 ? `<p class="note">${esc(s.note)}</p>` : ''}</div>${hook}
         <div class="lact"><button class="btn pri" data-a="ok">Got it</button></div>`;
       if (s.type === 'list') idx.forEach(i => { seen(`${s.id}:${i}`); if (s.items[i].sub) seen(`${s.id}:${i}s`); });
       else if (s.type === 'table') idx.forEach(ri => s.rows[ri].cells.forEach((c, ci) => { if (c) seen(`${s.id}:${ri}.${ci}`); }));
@@ -1164,7 +1166,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
         const show = mode(j) === 'half' && w++ % 2 === 0;
         slots.push({ li, t }); return `<span class="wd${show ? ' ghost' : ''}" data-s="${slots.length - 1}">${esc(t.w)}</span>`;
       }).join(' ')}</p>`; }).join('');
-      host.innerHTML = head(ex, esc(ex.title)) + (ex.ctx ? `<p class="ctx">${esc(ex.ctx)}</p>` : '') + `<div class="ltext">${html}</div>
+      host.innerHTML = head(ex, esc(ex.title)) + `<p class="lhint">Type the first letter of each word.</p>` + (ex.ctx ? `<p class="ctx">${esc(ex.ctx)}</p>` : '') + `<div class="ltext">${html}</div>
         <div class="kbd" aria-hidden="true">${(slots.some(x => /\d/.test(x.t.k[0])) ? ['1234567890'] : []).concat(['qwertyuiop', 'asdfghjkl', 'zxcvbnm']).map(r => `<div>${[...r].map(c => `<button data-k="${c}" tabindex="-1">${c}</button>`).join('')}</div>`).join('')}</div>
         <div class="lact"><button class="btn ghost" data-a="skip">Show this word</button></div>`;
       const els = host.querySelectorAll('[data-s]'); let i = 0, tries = 0, fin = false;
